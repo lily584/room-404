@@ -2,575 +2,390 @@
 const cases = [
   {
     title: "THE LOCKED ROOM",
-    victim: "Victim: Alexander Blackwood",
-    location: "Blackwood Estate — Room 12",
-    art: "01",
-    story: "Alexander Blackwood was found dead inside his locked study. The windows were closed, the door was locked from the inside, and nobody admits entering the room. Four people were inside the estate that night. One of them is lying.",
-    evidence: [
-      {
-        name: "Broken glass",
-        description: "A glass was broken beside the desk. There is a fingerprint on one piece."
-      },
-      {
-        name: "The missing key",
-        description: "The study key is missing. A duplicate key was recently made."
-      },
-      {
-        name: "The letter",
-        description: "A letter says Alexander planned to change his will the next morning."
-      }
+    subtitle: "A sealed study. A missing key. Four people with reasons to lie.",
+    victim: "Alexander Blackwood",
+    location: "BLACKWOOD MANOR — PRIVATE STUDY",
+    story: "Wealthy collector Alexander Blackwood was found dead inside his study. The door was locked from the inside, and the only window was bolted. A rare pocket watch has disappeared. Someone wants the police to believe this was impossible — but the room is full of small mistakes.",
+    clues: [
+      ["⌚", "The Stopped Watch", "Alexander's watch stopped at 10:15. The glass is cracked, but the hands were moved by someone after the incident."],
+      ["🗝️", "The Duplicate Key", "A thin scratch beside the lock suggests a duplicate key was used. The original key was found on the desk."],
+      ["🧵", "The Blue Thread", "A strand of dark-blue fabric is caught on the broken drawer. It matches the lining of a visitor's coat."]
     ],
     suspects: [
-      {
-        name: "Eleanor Blackwood",
-        role: "The wife",
-        description: "She says she was in the garden.",
-        questions: [
-          ["Where were you at 10 PM?", "I was in the garden. I needed some air."],
-          ["Did you know about the new will?", "No. Alexander never discussed his plans with me."],
-          ["Why is your fingerprint on the glass?", "I touched it earlier that evening. That proves nothing."]
-        ]
-      },
-      {
-        name: "Daniel Hayes",
-        role: "The personal assistant",
-        description: "He controlled the household schedule.",
-        questions: [
-          ["Did you have access to the study?", "Yes, I had access. I worked for Mr. Blackwood."],
-          ["Did you make a duplicate key?", "No. I never needed another key."],
-          ["Why did you lie about leaving at 9 PM?", "I was afraid you would discover my argument with him."]
-        ]
-      },
-      {
-        name: "Margaret",
-        role: "The housekeeper",
-        description: "She heard an argument before the incident.",
-        questions: [
-          ["What did you hear?", "I heard Alexander arguing with a man."],
-          ["Did you see anyone enter?", "I saw Daniel near the study."],
-          ["Why didn't you report it?", "I was afraid of losing my job."]
-        ]
-      },
-      {
-        name: "Thomas Reed",
-        role: "The business partner",
-        description: "He was about to lose a large amount of money.",
-        questions: [
-          ["Were you arguing with Alexander?", "We disagreed about business. Nothing more."],
-          ["Did you know about his will?", "I heard rumors."],
-          ["Where were you when he died?", "In the dining room."]
-        ]
-      }
+      ["Eleanor Blackwood", "The victim's daughter", "She says she was in the garden and heard nothing.", "I was outside. Father and I argued, but I left before ten.", "A gardener saw you near the study door.", "I went back for my bracelet. I didn't go inside.", "Why was your bracelet in the locked drawer?", "I... I was searching for the will. I never hurt him."],
+      ["Daniel Hayes", "The family lawyer", "He handled the estate and knew the study's security.", "I was at my office all evening. Alexander trusted me.", "Your coat has the same blue thread found in the drawer.", "It must have come from the old chair. I haven't been near that room.", "You had access to the duplicate key.", "I made a copy for emergencies. Alexander asked me to."],
+      ["Margaret", "The housekeeper", "She has worked at the manor for twenty years.", "I was preparing the guest rooms. I heard a crash.", "You knew the study's spare key location.", "I cleaned that room every morning. I know where everything is.", "Why did you hide the broken glass?", "I was afraid they'd blame me. I didn't kill him."],
+      ["Thomas Reed", "The groundskeeper", "He was recently threatened with dismissal.", "I was fixing the east gate. Ask anyone.", "The gate camera shows nobody there.", "I took a break. I needed to speak to Alexander about my wages.", "You were seen carrying a small metal case.", "It was my toolbox. I swear I never entered the study."]
     ],
     killer: 1,
-    explanation: "Daniel Hayes made a duplicate key and entered the study. He killed Alexander because the new will would expose financial theft. Margaret saw him near the study."
+    reveal: "Daniel used his knowledge of the estate and a duplicate key. The blue thread from his coat caught on the drawer as he searched for the missing watch."
   },
 
   {
     title: "THE LAST TRAIN",
-    victim: "Victim: Victor Laurent",
-    location: "Midnight Express — Carriage 6",
-    art: "02",
-    story: "Victor Laurent was found dead aboard a train travelling through the countryside. The train never stopped during the journey. Four passengers had reasons to meet him. One passenger's story changes every time you ask a question.",
-    evidence: [
-      {
-        name: "The ticket",
-        description: "A ticket shows someone entered carriage 6 using another passenger's name."
-      },
-      {
-        name: "The stopped watch",
-        description: "Victor's watch stopped at 11:20 PM."
-      },
-      {
-        name: "The torn photograph",
-        description: "A photograph of Victor with an unknown person was torn in half."
-      }
+    subtitle: "A midnight platform. A vanished passenger. A timetable that does not add up.",
+    victim: "Victor Laurent",
+    location: "NORTHGATE STATION — PLATFORM 6",
+    story: "Businessman Victor Laurent was discovered in an empty carriage after the final train. His briefcase was missing, and the station clock was seven minutes slow. Three witnesses claim they never saw him board. One of them is lying about the train itself.",
+    clues: [
+      ["🎫", "The Torn Ticket", "A ticket for the earlier service is torn in half. The time printed on it contradicts the station log."],
+      ["📱", "The Unsent Message", "Victor's phone contains a draft: 'You said the documents would be safe. I know what you did.'"],
+      ["🧳", "The Briefcase Mark", "A clean rectangle in the dust shows where a briefcase was removed from the luggage rack."]
     ],
     suspects: [
-      {
-        name: "Sophie Martin",
-        role: "The journalist",
-        description: "She was writing a story about Victor.",
-        questions: [
-          ["Why were you on the train?", "I was travelling to meet an editor."],
-          ["Did Victor contact you?", "He sent me one message, but I ignored it."],
-          ["Why was your ticket in his bag?", "He must have picked it up by mistake."]
-        ]
-      },
-      {
-        name: "Robert Mills",
-        role: "The conductor",
-        description: "He controlled access to the carriages.",
-        questions: [
-          ["Did you see Victor?", "I checked his ticket earlier."],
-          ["Did anyone enter carriage 6?", "Nobody entered after departure."],
-          ["Why is your name on this second ticket?", "That ticket is not mine."]
-        ]
-      },
-      {
-        name: "Adrian Cole",
-        role: "The business rival",
-        description: "Victor had threatened to expose him.",
-        questions: [
-          ["What was your relationship with Victor?", "We were business rivals."],
-          ["Did you meet him tonight?", "No. I never entered carriage 6."],
-          ["Why is your photograph in his pocket?", "He was trying to threaten me."]
-        ]
-      },
-      {
-        name: "Isabella",
-        role: "The mysterious passenger",
-        description: "She was sitting near Victor.",
-        questions: [
-          ["Did you hear anything?", "I heard a loud argument."],
-          ["Who was arguing?", "I couldn't see clearly."],
-          ["Why did you change your seat?", "I wanted to be alone."]
-        ]
-      }
+      ["Sophie Martin", "A fellow passenger", "She says Victor never entered her carriage.", "I was reading. I didn't notice anyone.", "A passenger remembers you speaking to Victor.", "He asked me for directions. That's all.", "Why did you tell staff you boarded the later train?", "I panicked. I missed the first one and didn't want anyone to know."],
+      ["Robert Mills", "Station supervisor", "He controls platform access and the departure logs.", "The records are accurate. I was in the control room.", "The station clock was seven minutes slow.", "The clock has been unreliable for weeks. I filed a repair request.", "Who changed the platform log?", "I corrected a clerical error. I didn't touch Victor."],
+      ["Adrian Cole", "Victor's business partner", "He was due to meet Victor about confidential documents.", "We cancelled our meeting. I went straight home.", "Victor's draft message mentions someone promising the documents were safe.", "He was accusing everyone. We had a disagreement about a contract.", "Your access card opened the staff corridor.", "I came back for my phone. I didn't meet Victor."],
+      ["Isabella Cruz", "Food kiosk owner", "Her kiosk faces the platform entrance.", "I closed before the last train. I saw nothing.", "A receipt shows a purchase after closing time.", "I left the till open for a regular customer.", "Was Victor that customer?", "I don't know. A man in a dark coat paid cash."]
     ],
     killer: 2,
-    explanation: "Adrian entered carriage 6 using a second ticket and confronted Victor. He killed him to prevent the release of documents exposing his fraud."
+    reveal: "Adrian arranged the meeting, used the staff corridor and took Victor's briefcase. The altered timetable was meant to make the meeting appear impossible."
   },
 
   {
     title: "THE SILENT WEDDING",
-    victim: "Victim: Leyla Demir",
-    location: "Demir Family Mansion",
-    art: "03",
-    story: "During a wedding celebration, Leyla Demir disappeared. She was later discovered dead in a locked room. The guests claim the music never stopped. A secret relationship and a hidden family document may explain the murder.",
-    evidence: [
-      {
-        name: "The wedding invitation",
-        description: "A second invitation has a handwritten message on the back."
-      },
-      {
-        name: "The broken necklace",
-        description: "Leyla's necklace was found near the locked room."
-      },
-      {
-        name: "The hidden photograph",
-        description: "A photograph shows Leyla meeting someone secretly."
-      }
+    subtitle: "A celebration ends in silence. The wedding photographs reveal a hidden argument.",
+    victim: "Leyla Demir",
+    location: "DEMIR ESTATE — WEDDING HALL",
+    story: "Bride Leyla Demir was found dead before the final dance. The guests heard a glass break, but the music never stopped. A page has been torn from the wedding planner's notebook. Everyone insists the evening was perfect — except the photographs tell another story.",
+    clues: [
+      ["🥂", "The Broken Glass", "A crystal glass was broken near the service door. Its rim has a trace of dark lipstick."],
+      ["📷", "The Photograph", "A wedding photo shows someone entering the corridor moments before the music changed."],
+      ["📖", "The Torn Planner Page", "The missing page contained a note: 'Meet me alone. I know about the letter.'"]
     ],
     suspects: [
-      {
-        name: "Emre Kaya",
-        role: "The groom",
-        description: "He had argued with Leyla earlier.",
-        questions: [
-          ["When did you last see Leyla?", "Before the wedding ceremony."],
-          ["What were you arguing about?", "She wanted to cancel the wedding."],
-          ["Why is your photograph in her room?", "We were together earlier that evening."]
-        ]
-      },
-      {
-        name: "Selin Demir",
-        role: "The sister",
-        description: "She knew about Leyla's secret.",
-        questions: [
-          ["Did Leyla tell you anything?", "She said she was frightened."],
-          ["Who was she frightened of?", "She never told me."],
-          ["Why did you hide the photograph?", "I wanted to protect the family."]
-        ]
-      },
-      {
-        name: "Murat",
-        role: "The uncle",
-        description: "He controlled the family inheritance.",
-        questions: [
-          ["Did Leyla want to change the inheritance?", "She mentioned it once."],
-          ["Were you in the mansion all night?", "Yes, I never left."],
-          ["Why did you delete your phone messages?", "They were private family matters."]
-        ]
-      },
-      {
-        name: "Nadia",
-        role: "The wedding planner",
-        description: "She had access to every room.",
-        questions: [
-          ["Did you see Leyla leave?", "I saw her go upstairs."],
-          ["Who followed her?", "I saw Emre behind her."],
-          ["Why did you hide this?", "I was afraid to become involved."]
-        ]
-      }
+      ["Emre Kaya", "The groom", "He says he stayed with the guests throughout the evening.", "I never left the dance floor. Everyone saw me.", "The photograph shows you in the corridor.", "That isn't me. The lighting makes it difficult to tell.", "The torn note mentions a letter you wrote.", "Leyla found it. I wanted to explain, not hurt her."],
+      ["Selin Demir", "The bride's sister", "She helped organise the wedding and knew the schedule.", "I was with the photographer all night.", "The photographer says you disappeared for a few minutes.", "I was fixing my dress. I didn't want to ruin the pictures.", "Why did you hide the planner?", "Leyla asked me to keep it private. I was protecting her."],
+      ["Murat", "The wedding singer", "He controlled the music and could cover sounds.", "I kept singing. I didn't even know anything happened.", "The music changed at the exact moment the corridor photo was taken.", "The playlist was automatic. I had no control.", "You had a copy of the service-door key.", "The staff gave it to me so I could bring in equipment."],
+      ["Nadia", "The wedding planner", "She had access to every room and every guest list.", "I was checking the hall arrangements.", "You tore a page from your own planner.", "Leyla asked me to remove it. It was personal.", "What was written on it?", "A secret about the family. I promised not to repeat it."]
     ],
     killer: 0,
-    explanation: "Emre confronted Leyla after she threatened to cancel the wedding and reveal his secret. Their argument ended in murder. Nadia witnessed him following Leyla."
+    reveal: "Emre followed Leyla into the corridor after she confronted him about the letter. The photograph and his changing story place him there."
   },
 
   {
     title: "THE MISSING WITNESS",
-    victim: "Victim: Michael Carter",
-    location: "Central Police Archive",
-    art: "04",
-    story: "Michael Carter was a witness in a major criminal investigation. Before he could testify, he disappeared. His apartment was empty, his files were destroyed, and the police archive was accessed using an unknown account. Someone powerful wants the truth buried.",
-    evidence: [
-      {
-        name: "The deleted file",
-        description: "A deleted document contains the initials J.P."
-      },
-      {
-        name: "The security recording",
-        description: "A person wearing a police uniform entered the archive."
-      },
-      {
-        name: "The anonymous message",
-        description: "The message reads: 'The observer is watching.'"
-      }
+    subtitle: "A witness disappears before court. The people protecting him have their own secrets.",
+    victim: "Michael Carter",
+    location: "RIVERSIDE HOTEL — ROOM 218",
+    story: "Michael Carter, a key witness in a corruption trial, was found dead in his hotel room. The security footage skips a short section, and his signed statement is missing. His sister says he was frightened — not of the people he was testifying against, but of someone he trusted.",
+    clues: [
+      ["📼", "The Missing Footage", "The hotel recording has a gap. The system was accessed with an authorised staff code."],
+      ["✉️", "The Unsent Letter", "Michael wrote: 'If anything happens, check who signed the transfer order.'"],
+      ["🔑", "The Service Key", "A service key was found beneath the desk. It belongs to the hotel's management office."]
     ],
     suspects: [
-      {
-        name: "Laura Carter",
-        role: "The sister",
-        description: "She was the last person to speak to Michael.",
-        questions: [
-          ["Did Michael seem afraid?", "Yes, he said someone was following him."],
-          ["Did he name the person?", "He mentioned a police officer."],
-          ["Why did you hide his last message?", "I was trying to protect him."]
-        ]
-      },
-      {
-        name: "Victor Hale",
-        role: "The investigator",
-        description: "He managed the missing witness file.",
-        questions: [
-          ["Who accessed the archive?", "I have no idea."],
-          ["Did you know Michael personally?", "Only through the investigation."],
-          ["Why was your account used?", "Someone may have stolen my password."]
-        ]
-      },
-      {
-        name: "James Porter",
-        role: "The police officer",
-        description: "He was responsible for protecting Michael.",
-        questions: [
-          ["Where were you that night?", "At the station."],
-          ["Why does the recording show your uniform?", "Many officers wear the same uniform."],
-          ["Did you contact Michael?", "I was ordered to move him to another location."]
-        ]
-      },
-      {
-        name: "The Observer",
-        role: "Unknown identity",
-        description: "An anonymous person who knows every detail.",
-        questions: [
-          ["Who are you?", "Someone who has watched every investigation."],
-          ["Why are you following Michael?", "Because he discovered too much."],
-          ["Who gave you the orders?", "You already know the answer."]
-        ]
-      }
+      ["Laura Carter", "The victim's sister", "She says Michael planned to leave town.", "He was scared. I told him to go to the police.", "The letter says he feared someone he trusted.", "He didn't tell me everything. I was trying to help.", "Did you sign his transfer papers?", "No. I don't work at the hotel."],
+      ["Victor Hale", "Hotel manager", "He had access to security systems and room records.", "I was at a charity dinner all evening.", "Your staff code accessed the camera system.", "My deputy knows the code. Many people use it.", "Who authorised the room transfer?", "I signed a routine form. I didn't know Michael was involved."],
+      ["James Porter", "Court security officer", "He was assigned to protect Michael before the trial.", "I left my shift when Michael said he was safe.", "The transfer order carries your signature.", "I was told to move him. It was an official instruction.", "Who gave you that instruction?", "I can't say. I thought it was for his protection."],
+      ["The Observer", "Unknown caller", "A mysterious person contacted Michael repeatedly.", "You don't know who I am.", "Your calls appear on Michael's phone.", "He wanted information. I gave him what I could.", "Did you order James to move him?", "I gave an instruction. I never expected this to happen."]
     ],
     killer: 2,
-    explanation: "James Porter arranged Michael's disappearance under orders from an unknown person. He accessed the archive to erase evidence. The Observer's identity remains hidden."
+    reveal: "James carried out the transfer that left Michael exposed. But the signed order points to a hidden organiser — the Observer — who is connected to the other cases."
   },
 
   {
     title: "ROOM 404",
-    victim: "Victim: The truth itself",
-    location: "The Abandoned Detective Headquarters",
-    art: "404",
-    story: "You have solved four cases. But every crime contains the same strange symbol: 404. The evidence leads back to your own detective headquarters. The final file contains photographs of every victim, every suspect, and you. Someone has been controlling the investigations from the beginning.",
-    evidence: [
-      {
-        name: "The original case file",
-        description: "The first investigation was opened before the first murder occurred."
-      },
-      {
-        name: "The secret recording",
-        description: "A voice gives instructions to someone who sounds exactly like you."
-      },
-      {
-        name: "The final photograph",
-        description: "A photograph shows you standing beside the crime scene before police arrived."
-      }
+    subtitle: "The final file. Every clue points back to the person asking the questions.",
+    victim: "The Five Victims",
+    location: "CONFIDENTIAL ARCHIVE — FILE 404",
+    story: "A sealed archive contains copies of evidence from all four investigations. The same mark appears in every file: a small black square with the number 404. The chief has vanished. The Observer has sent one final message: 'Look at the reports you signed.'",
+    clues: [
+      ["📁", "The Altered Reports", "Each case report contains a change made after the detective submitted it. The edits came from the detective's own terminal."],
+      ["🖋️", "The Familiar Ink", "The same rare ink appears on the planted notes in all five cases. A matching bottle is listed in the detective's personal effects."],
+      ["🗝️", "The Archive Key", "The archive key was checked out under the detective's name — on a day the detective claimed to be elsewhere."]
     ],
     suspects: [
-      {
-        name: "The Detective",
-        role: "The investigator",
-        description: "You have been present in every case.",
-        questions: [
-          ["Where were you before the first crime?", "I was assigned to the investigation."],
-          ["Why is your fingerprint on the original file?", "I handled the evidence."],
-          ["Why does the recording sound like you?", "It must have been edited."]
-        ]
-      },
-      {
-        name: "The Police Chief",
-        role: "The department leader",
-        description: "He assigned every case to you.",
-        questions: [
-          ["Why did you choose me?", "You were the best detective available."],
-          ["Did you know about Room 404?", "I heard the name, nothing more."],
-          ["Who created the original files?", "The records department."]
-        ]
-      },
-      {
-        name: "The Archivist",
-        role: "The keeper of old files",
-        description: "He discovered the original case records.",
-        questions: [
-          ["Who changed the case dates?", "Someone with administrator access."],
-          ["Did you meet the detective?", "Several times."],
-          ["What is Room 404?", "A file that was never supposed to exist."]
-        ]
-      },
-      {
-        name: "The Observer",
-        role: "The mysterious figure",
-        description: "The person who has watched every case.",
-        questions: [
-          ["Who is behind the crimes?", "The person asking the questions."],
-          ["Why did you choose these victims?", "They were all connected to the same secret."],
-          ["Where is the final evidence?", "Inside your own case file."]
-        ]
-      }
+      ["The Detective", "Lead investigator", "Your own reports place you at the centre of every case.", "I was assigned to solve these murders. Nothing more.", "The edits were made from your terminal.", "Someone must have used my credentials.", "The archive key was checked out in your name.", "I don't remember taking it. The records can be forged."],
+      ["The Police Chief", "Head of the division", "The chief authorised the five investigations.", "I wanted the truth. I never chose the detective.", "You approved every assignment.", "I was following the evidence. I didn't know what it meant.", "Why did you disappear?", "I was trying to survive long enough to expose the truth."],
+      ["The Archivist", "Keeper of sealed files", "The archivist preserved evidence from every crime scene.", "I only store what I am given.", "The reports were altered after they reached your desk.", "I noticed the changes. I was ordered not to speak.", "Who gave the order?", "The detective. I have the signed instruction."],
+      ["The Observer", "Unknown identity", "The Observer has appeared in every investigation.", "You have finally reached the right room.", "You knew details that were never made public.", "I was watching the person who created the crimes.", "Who is that person?", "Read the first report again. Look at the signature."]
     ],
     killer: 0,
-    explanation: "The detective orchestrated the crimes and manipulated the investigations. Every case was designed to hide the detective's involvement. The detective was never just solving the murders — the detective was behind them."
+    reveal: "The detective orchestrated the five crimes, planted evidence and then led the investigations to erase every trace. Room 404 was never just a case number — it was the signature left behind."
   }
 ];
 
 let currentCase = 0;
+let detective = "Detective";
+let collected = new Set();
+let answered = new Set();
 let score = 0;
-let detectiveName = "Detective";
-let collected = [];
-let questioned = [];
-let selectedSuspect = null;
-let solved = false;
+let caseResults = [];
 
 const $ = id => document.getElementById(id);
 
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s => s.hidden = true);
-  $(id).hidden = false;
+const introScreen = $("introScreen");
+const gameScreen = $("gameScreen");
+const resultScreen = $("resultScreen");
+const endingScreen = $("endingScreen");
+
+function showScreen(screen) {
+  [introScreen, gameScreen, resultScreen, endingScreen]
+    .forEach(s => s.classList.add("hidden"));
+
+  screen.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-$("startBtn").addEventListener("click", () => {
-  detectiveName = $("detectiveName").value.trim() || "Detective";
+function startGame() {
+  detective = $("detectiveName").value.trim() || "Detective";
+
+  $("detectiveDisplay").textContent =
+    "INVESTIGATOR: " + detective.toUpperCase();
+
   currentCase = 0;
   score = 0;
-  showScreen("investigation");
+  caseResults = [];
+
+  showScreen(gameScreen);
   renderCase();
-});
+}
 
 function renderCase() {
   const c = cases[currentCase];
 
-  collected = [];
-  questioned = [];
-  selectedSuspect = null;
-  solved = false;
+  collected = new Set();
+  answered = new Set();
 
-  $("caseNumber").textContent =
-    `CASE ${currentCase + 1} / ${cases.length}`;
-  $("score").textContent = `SCORE: ${score}`;
-  $("sceneArt").textContent = c.art;
-  $("sceneLocation").textContent = c.location;
   $("caseTitle").textContent = c.title;
-  $("victim").textContent = c.victim;
-  $("story").textContent = c.story;
+  $("caseSubtitle").textContent = c.subtitle;
+  $("caseNumber").textContent =
+    String(currentCase + 1).padStart(2, "0");
 
-  $("evidenceChoices").innerHTML = "";
-  $("suspects").innerHTML = "";
-  $("interrogation").innerHTML =
-    '<p class="hint">Select a suspect to begin questioning.</p>';
-  $("evidenceCollected").textContent = "No evidence collected.";
-  $("accusationChoices").innerHTML = "";
-  $("decisionHint").textContent =
-    "Collect all three clues and question every suspect before making your accusation.";
-  $("result").textContent = "";
-  $("nextBtn").hidden = true;
+  $("victimTitle").textContent = c.victim;
+  $("caseStory").textContent = c.story;
+  $("caseLocation").textContent = c.location;
 
-  c.evidence.forEach((item, index) => {
-    const btn = document.createElement("button");
-    btn.textContent = `Examine: ${item.name}`;
+  $("evidenceGrid").innerHTML = "";
 
-    btn.addEventListener("click", () => {
-      if (collected.includes(index)) return;
+  c.clues.forEach((clue, i) => {
+    const card = document.createElement("article");
+    card.className = "evidence-card";
 
-      collected.push(index);
-      score += 10;
-      btn.disabled = true;
-      btn.textContent = `✓ ${item.name}`;
-      renderCollectedEvidence();
-      updateProgress();
-    });
-
-    $("evidenceChoices").appendChild(btn);
-  });
-
-  c.suspects.forEach((suspect, index) => {
-    const card = document.createElement("button");
-    card.className = "suspect-card";
     card.innerHTML = `
-      <strong>${suspect.name}</strong>
-      <p>${suspect.role}</p>
-      <p>${suspect.description}</p>
+      <div class="card-icon">${clue[0]}</div>
+      <h3>${clue[1]}</h3>
+      <p>${clue[2]}</p>
+      <span class="card-action">CLICK TO COLLECT +10</span>
     `;
 
-    card.addEventListener("click", () => {
-      selectedSuspect = index;
-      document.querySelectorAll(".suspect-card").forEach((el, i) => {
-        el.classList.toggle("selected", i === index);
-      });
-      renderInterrogation(index);
-    });
-
-    $("suspects").appendChild(card);
+    card.addEventListener("click", () => collectClue(i, card));
+    $("evidenceGrid").appendChild(card);
   });
+
+  $("suspectGrid").innerHTML = "";
+
+  c.suspects.forEach((s, i) => {
+    const card = document.createElement("button");
+
+    card.className = "suspect-card";
+    card.type = "button";
+
+    card.innerHTML = `
+      <div class="suspect-role">${s[1]}</div>
+      <h3>${s[0]}</h3>
+      <p>${s[2]}</p>
+      <span class="card-action">INTERROGATE →</span>
+    `;
+
+    card.addEventListener("click", () => selectSuspect(i, card));
+    $("suspectGrid").appendChild(card);
+  });
+
+  $("accuseSelect").innerHTML =
+    '<option value="">Choose the culprit...</option>';
+
+  c.suspects.forEach((s, i) => {
+    $("accuseSelect").add(new Option(s[0], String(i)));
+  });
+
+  $("interviewTitle").textContent = "Select a suspect";
+  $("interviewText").textContent =
+    "Choose a person of interest above to begin questioning.";
+
+  $("questionArea").innerHTML = "";
+  $("answerArea").classList.add("hidden");
+  $("feedbackArea").classList.add("hidden");
 
   updateProgress();
 }
 
-function renderCollectedEvidence() {
-  const box = $("evidenceCollected");
-  box.innerHTML = "";
+function collectClue(i, card) {
+  if (collected.has(i)) return;
 
-  collected.forEach(index => {
-    const item = cases[currentCase].evidence[index];
-    const div = document.createElement("div");
-    div.className = "evidence-item";
-    div.textContent = `🔎 ${item.name}: ${item.description}`;
-    box.appendChild(div);
-  });
+  collected.add(i);
+  score += 10;
+
+  card.classList.add("collected");
+  card.querySelector(".card-action").textContent =
+    "✓ EVIDENCE COLLECTED";
+
+  updateProgress();
 }
 
-function renderInterrogation(index) {
-  const suspect = cases[currentCase].suspects[index];
-  const box = $("interrogation");
+function selectSuspect(i, card) {
+  document.querySelectorAll(".suspect-card")
+    .forEach(x => x.classList.remove("selected"));
 
-  box.innerHTML = `
-    <h4>INTERROGATING: ${suspect.name}</h4>
-    <p class="hint">Choose a question. Listen carefully to the answer.</p>
-  `;
+  card.classList.add("selected");
 
-  suspect.questions.forEach((pair, qIndex) => {
+  const s = cases[currentCase].suspects[i];
+
+  $("interviewTitle").textContent = s[0];
+  $("interviewText").textContent = s[2];
+
+  $("answerArea").classList.add("hidden");
+  $("questionArea").innerHTML = "";
+
+  for (let q = 0; q < 3; q++) {
+    const key = `${currentCase}-${i}-${q}`;
+
     const btn = document.createElement("button");
-    const alreadyAsked = questioned.includes(`${index}-${qIndex}`);
+    btn.className = "question-button";
 
-    btn.textContent = alreadyAsked
-      ? `✓ ${pair[0]}`
-      : `Ask: ${pair[0]}`;
+    btn.textContent = [
+      "Ask about their alibi",
+      "Present a piece of evidence",
+      "Press them about the contradiction"
+    ][q];
 
-    btn.disabled = alreadyAsked;
+    btn.disabled = answered.has(key);
 
-    btn.addEventListener("click", () => {
-      const key = `${index}-${qIndex}`;
-      if (questioned.includes(key)) return;
+    if (btn.disabled) btn.textContent += " ✓";
 
-      questioned.push(key);
-      score += 5;
+    btn.addEventListener("click", () => askQuestion(i, q, btn));
 
-      const answer = document.createElement("div");
-      answer.className = "answer";
-      answer.innerHTML =
-        `<strong>${suspect.name}:</strong><br>${pair[1]}`;
+    $("questionArea").appendChild(btn);
+  }
+}
 
-      box.appendChild(answer);
-      btn.disabled = true;
-      btn.textContent = `✓ ${pair[0]}`;
+function askQuestion(i, q, btn) {
+  const key = `${currentCase}-${i}-${q}`;
 
-      updateProgress();
-    });
+  if (answered.has(key)) return;
 
-    box.appendChild(btn);
-  });
+  answered.add(key);
+  score += 5;
+
+  const s = cases[currentCase].suspects[i];
+
+  $("answerArea").textContent =
+    s[3 + q] || "The suspect refuses to answer.";
+
+  $("answerArea").classList.remove("hidden");
+
+  btn.disabled = true;
+  btn.textContent += " ✓";
+
+  const allThreeAnswered = [0, 1, 2].every(n =>
+    answered.has(`${currentCase}-${i}-${n}`)
+  );
+
+  if (allThreeAnswered) {
+    document.querySelectorAll(".suspect-card")[i]
+      .classList.add("questioned");
+  }
+
+  updateProgress();
 }
 
 function updateProgress() {
-  const totalQuestions = cases[currentCase].suspects.length * 3;
+  const allQuestions = cases[currentCase].suspects.length * 3;
+  const total = collected.size + answered.size;
+  const max = 3 + allQuestions;
+
+  const pct = Math.round(total / max * 100);
+
+  $("progressText").textContent = pct + "%";
+  $("progressBar").style.width = pct + "%";
+
+  $("caseDots").innerHTML = cases.map((_, i) =>
+    `<span class="case-dot ${i <= currentCase ? "done" : ""}"></span>`
+  ).join("");
 
   const ready =
-    collected.length === 3 &&
-    questioned.length === totalQuestions;
+    collected.size === 3 &&
+    answered.size === allQuestions;
 
-  $("decisionHint").textContent = ready
-    ? "You have collected the evidence and questioned everyone. Choose the person you believe committed the crime."
-    : `Evidence: ${collected.length}/3 · Questions asked: ${questioned.length}/${totalQuestions}`;
+  $("accuseButton").disabled = !ready;
 
-  if (ready) renderAccusations();
+  $("accusationHint").textContent = ready
+    ? "All evidence reviewed. Make your final accusation."
+    : "Collect all 3 clues and ask all 3 questions to every suspect.";
 }
 
-function renderAccusations() {
-  const box = $("accusationChoices");
-  box.innerHTML = "";
+function accuse() {
+  const choice = $("accuseSelect").value;
 
-  cases[currentCase].suspects.forEach((suspect, index) => {
-    const btn = document.createElement("button");
-    btn.textContent = `Accuse ${suspect.name}`;
+  if (choice === "") return;
 
-    btn.addEventListener("click", () => accuse(index));
-
-    box.appendChild(btn);
-  });
-}
-
-function accuse(index) {
-  if (solved) return;
-
-  solved = true;
   const c = cases[currentCase];
+  const correct = Number(choice) === c.killer;
 
-  if (index === c.killer) {
-    score += 50;
-    $("result").textContent =
-      `CORRECT, ${detectiveName}! You identified the culprit. ${c.explanation}`;
+  if (correct) {
+    score += 30;
+    caseResults.push(true);
   } else {
-    $("result").textContent =
-      `WRONG ACCUSATION. The real culprit was ${c.suspects[c.killer].name}. ${c.explanation}`;
+    caseResults.push(false);
   }
 
-  $("score").textContent = `SCORE: ${score}`;
-  $("accusationChoices").innerHTML = "";
-  $("nextBtn").hidden = false;
+  $("resultIcon").textContent = correct ? "✓" : "×";
 
-  $("nextBtn").textContent =
-    currentCase === cases.length - 1
-      ? "REVEAL THE FINAL TRUTH"
-      : "UNLOCK NEXT CASE →";
+  $("resultIcon").className =
+    "result-icon" + (correct ? "" : " danger");
+
+  $("resultTitle").textContent =
+    correct ? "CASE SOLVED" : "WRONG ACCUSATION";
+
+  $("resultText").textContent = correct
+    ? `Excellent work, ${detective}. You identified the person responsible.`
+    : `Your accusation does not match the evidence. The real culprit was ${c.suspects[c.killer][0]}.`;
+
+  $("resultDetail").innerHTML = `
+    <div class="panel-kicker">DETECTIVE'S FINDINGS</div>
+    <h2>${c.suspects[c.killer][0]}</h2>
+    <p>${c.reveal}</p>
+  `;
+
+  $("nextButton").textContent =
+    currentCase === 4
+      ? "OPEN THE FINAL REPORT →"
+      : "CONTINUE TO NEXT CASE →";
+
+  showScreen(resultScreen);
 }
 
-$("nextBtn").addEventListener("click", () => {
-  if (!solved) return;
-
-  currentCase++;
-
-  if (currentCase < cases.length) {
+function nextCase() {
+  if (currentCase < 4) {
+    currentCase++;
+    showScreen(gameScreen);
     renderCase();
-    window.scrollTo({ top: 0, behavior: "smooth" });
   } else {
     showEnding();
   }
-});
-
-function showEnding() {
-  showScreen("ending");
-
-  $("endingTitle").textContent = "THE DETECTIVE WAS THE KILLER";
-
-  $("endingStory").textContent =
-    `Detective ${detectiveName}, you have completed all five investigations.
-
-But the final evidence reveals the truth.
-
-You were connected to every crime. You controlled the evidence, manipulated the suspects, and directed the investigations away from yourself.
-
-You were never simply chasing a murderer.
-
-You were hiding from the truth.
-
-ROOM 404 was not a place.
-
-It was the secret inside your own mind.
-
-THE END... OR IS IT?`;
-
-  $("finalScore").textContent = `FINAL SCORE: ${score}`;
 }
 
-$("restartBtn").addEventListener("click", () => {
-  currentCase = 0;
-  score = 0;
-  showScreen("intro");
+function showEnding() {
+  $("endingText").textContent =
+    `${detective}, you completed all five investigations. The evidence has finally been connected.`;
+
+  $("finalScore").textContent =
+    `FINAL SCORE: ${score} POINTS  •  ${caseResults.filter(Boolean).length}/5 CORRECT ACCUSATIONS`;
+
+  showScreen(endingScreen);
+}
+
+function restart() {
+  showScreen(introScreen);
+  $("detectiveName").value = detective;
+}
+
+$("startButton").addEventListener("click", startGame);
+$("accuseButton").addEventListener("click", accuse);
+$("nextButton").addEventListener("click", nextCase);
+$("restartButton").addEventListener("click", restart);
+
+$("detectiveName").addEventListener("keydown", e => {
+  if (e.key === "Enter") startGame();
 });
