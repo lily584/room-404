@@ -1,134 +1,591 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROOM 404 | The Hotel Never Forgets</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROOM 404 | Five Crimes</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08090d;color:#eee;
+ font-family:Georgia,serif;
+}
+button,input{font:inherit}
+button{
+ background:#241719;color:#eee;
+ border:1px solid #8b3b43;padding:13px 18px;
+ cursor:pointer;border-radius:3px;transition:.2s;
+ margin:5px 4px 5px 0;
+}
+button:hover{background:#8b2933;transform:translateY(-2px)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+#app{min-height:100vh;padding:20px}
+header{text-align:center;padding:20px;border-bottom:1px solid #48242a}
+.logo{font-size:clamp(34px,7vw,65px);letter-spacing:10px;color:#bd4149;text-shadow:0 0 25px #8b151d}
+.subtitle{letter-spacing:5px;color:#999;font-size:11px;margin-top:12px}
+main{max-width:1000px;margin:25px auto}
+.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#c77c82;font-size:13px;margin:20px 0}
+.panel{background:#121217;border:1px solid #473137;padding:clamp(18px,4vw,35px);box-shadow:0 10px 40px #000}
+h1,h2,h3{color:#d35b64}
+h2{font-size:30px}
+p{line-height:1.9;color:#d2c9ca}
+.small{font-size:11px;letter-spacing:3px;color:#a77c80;text-transform:uppercase}
+.hero{
+ height:260px;background-size:cover;background-position:center;
+ margin-bottom:25px;position:relative;border:1px solid #493137;
+}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#121217,transparent 85%)}
+input{
+ width:100%;padding:15px;background:#09090d;
+ border:1px solid #71383f;color:white;margin:15px 0;
+}
+.choices{display:flex;flex-direction:column;gap:7px;margin-top:20px}
+.choices button{text-align:left;width:100%;margin:0}
+.dialogue{background:#1d171b;border-left:3px solid #b13e48;padding:17px;margin:20px 0;line-height:1.8;font-style:italic}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}
+.card{background:#1a171b;border:1px solid #493138;padding:17px}
+.card h3{font-size:18px}
+.clues{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.clue{background:#292024;border:1px solid #86505a;padding:10px;font-size:13px}
+.clue.found{border-color:#a8a06d;color:#e6d9a6}
+.progress{height:5px;background:#292329;margin:15px 0}
+.progress div{height:100%;background:#a73540;transition:.3s}
+.hidden{display:none!important}
+.warning{color:#e29a80}
+footer{text-align:center;color:#63565b;padding:35px;letter-spacing:3px;font-size:11px}
+a{color:#e0a0a5}
+@media(max-width:600px){.logo{letter-spacing:5px}.hero{height:180px}}
+</style>
 </head>
+
 <body>
+<div id="app">
+<header>
+ <div class="logo">ROOM 404</div>
+ <div class="subtitle">FIVE CRIMES · ONE TERRIBLE SECRET</div>
+</header>
+<main>
+ <div class="topbar" id="topbar" hidden>
+  <span id="levelText">CASE 01</span>
+  <span id="playerText"></span>
+  <span id="progressText"></span>
+ </div>
+ <div class="panel">
+  <div class="hero" id="hero"></div>
+  <div id="content"></div>
+  <div class="choices" id="choices"></div>
+ </div>
+ <section class="panel" id="evidencePanel" hidden style="margin-top:15px">
+  <div class="small">INVESTIGATION FILE</div>
+  <h3>Collected evidence</h3>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="clues" id="evidence"></div>
+ </section>
+</main>
+<footer>ROOM 404 · TRUST NO ONE</footer>
+</div>
 
-  <div class="noise"></div>
+<script>
+const cases = [
+{
+ title:"THE MIDNIGHT GUEST",
+ location:"Blackwood Hotel",
+ victim:"Alexander Reed",
+ date:"October 14 · 11:47 PM",
+ image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
+ intro:`Rain is falling heavily when you arrive at the Blackwood Hotel.
+ Alexander Reed, a wealthy businessman, has been found dead in Room 207.
+ Seven guests were staying in the hotel. Everyone claims to have an alibi.
+ Detective Daniel Blackwood is already waiting.`,
+ story:`Alexander was planning to expose a secret involving the hotel.
+ He had invited four people to meet him that night.
+ Just before his death, he received an anonymous letter:
+ "YOUR PAST HAS FINALLY FOUND YOU."`,
+ suspects:[
+  ["Sarah Williams","Hotel manager","She says she was working at reception. She seems terrified of Room 404."],
+  ["James Reed","Victim's brother","He claims he had not spoken to Alexander in months."],
+  ["Emily Rose","Victim's fiancée","She says Alexander was going to reveal something important."],
+  ["Michael Stone","Night guard","He was responsible for the security cameras."]
+ ],
+ dialogues:[
+  ["I heard a door slam, but I never left reception.","Alexander was asking questions about Room 404.","The detective arrived before the police. I thought that was strange."],
+  ["We argued about money. That's all.","He told me someone was following him.","I saw Sarah near the stairs that night."],
+  ["He was frightened. He kept checking his phone.","He said the detective was hiding something.","I found a letter in his jacket."],
+  ["The cameras went black for several minutes.","I saw someone wearing a detective's coat.","The fourth-floor camera was disconnected manually."]
+ ],
+ clues:[
+  ["A torn letter","The victim's letter reads: 'The truth is behind 404.'"],
+  ["A broken watch","The watch stopped at 11:32, but the hotel clock shows a different time."],
+  ["A security recording","A person wearing a detective's coat appears near the crime scene."]
+ ],
+ culprit:0,
+ solution:"Sarah Williams",
+ ending:"Sarah finally confesses that she confronted Alexander and caused his death during an argument. But she insists someone instructed her to keep him silent. She remembers one detail: a silver ring with the initials D.B."
+},
+{
+ title:"THE BLOOD-STAINED PORTRAIT",
+ location:"Blackwood Mansion",
+ victim:"Victoria Blackwood",
+ date:"November 2 · 9:15 PM",
+ image:"https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1200",
+ intro:`A storm has trapped everyone inside the enormous Blackwood Mansion.
+ Victoria Blackwood, the owner, has been found dead in the portrait gallery.
+ Her final painting has been turned towards the wall.
+ Detective Daniel tells you this is a family tragedy.
+ But the family seems to know much more than they admit.`,
+ story:`Victoria was about to change her will.
+ Her entire fortune was going to someone outside the family.
+ A strange message was found behind her favourite portrait:
+ "THE FIRST CRIME WAS NEVER SOLVED."`,
+ suspects:[
+  ["Edward Blackwood","Eldest son","He expected to inherit the mansion."],
+  ["Clara Blackwood","Daughter","She had a complicated relationship with Victoria."],
+  ["Robert Hayes","Family lawyer","He prepared the new will."],
+  ["Helen Moore","Housekeeper","She has worked at the mansion for twenty years."]
+ ],
+ dialogues:[
+  ["My mother was going to leave everything to a stranger.","I was in the library.","I heard someone arguing with her."],
+  ["She was afraid of somebody.","The painting was different before dinner.","I found a key under the carpet."],
+  ["The will was changed yesterday.","I never met the new heir.","Someone stole a document from my office."],
+  ["I heard footsteps in the gallery.","The detective asked me about the old portrait.","Victoria told me never to trust the family lawyer."]
+ ],
+ clues:[
+  ["A hidden will","The new heir's name has been removed from the document."],
+  ["A portrait key","The key opens a secret compartment behind the painting."],
+  ["A missing photograph","The photograph shows Daniel with Victoria ten years ago."]
+ ],
+ culprit:2,
+ solution:"Robert Hayes",
+ ending:"Robert admits he fought Victoria after discovering that the new will would expose his fraud. But the missing photograph reveals something more disturbing: Daniel knew Victoria long before this investigation. He was never a stranger to the family."
+},
+{
+ title:"THE LAST PATIENT",
+ location:"St. Mary's Hospital",
+ victim:"Dr. Olivia Morgan",
+ date:"November 19 · 2:00 AM",
+ image:"https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200",
+ intro:`An emergency call brings you to St. Mary's Hospital.
+ Dr. Olivia Morgan has been found dead inside an abandoned medical wing.
+ The hospital director refuses to discuss the incident.
+ Several patient files have disappeared.
+ Daniel looks unusually uncomfortable.`,
+ story:`Olivia had been investigating a series of mysterious incidents at the hospital.
+ She discovered that someone had been changing medical records.
+ Her final message was written on a hospital chart:
+ "CASE 404 IS STILL OPEN."`,
+ suspects:[
+  ["Dr. Thomas","Hospital director","He insists the hospital has nothing to hide."],
+  ["Nina Scott","Nurse","She worked the night shift with Olivia."],
+  ["Peter Adams","Former patient","He claims Olivia helped him uncover a secret."],
+  ["Laura King","Medical researcher","She had access to the missing files."]
+ ],
+ dialogues:[
+  ["Olivia was asking questions about old records.","I was not in her office.","The detective asked for the patient files first."],
+  ["We were friends. She trusted me.","Someone changed her schedule.","She said a patient had been erased from the system."],
+  ["Olivia saved my life.","She discovered something about Room 404.","Daniel knew my name before I introduced myself."],
+  ["The files were deleted remotely.","Only three people had access.","I saw a strange login under the detective's name."]
+ ],
+ clues:[
+  ["Deleted patient file","A patient named Daniel B. was registered ten years ago."],
+  ["Hospital access log","Daniel's account opened the medical archive that night."],
+  ["A recorded message","Olivia says: 'He has been watching every investigation.'"]
+ ],
+ culprit:0,
+ solution:"Dr. Thomas",
+ ending:"Thomas admits he was responsible for hiding the hospital's medical records and that he confronted Olivia. He says he received instructions from someone who knew everything about the hospital. The instructions were signed D.B."
+},
+{
+ title:"MURDER ON THE LAST TRAIN",
+ location:"The Night Express",
+ victim:"Samuel Grant",
+ date:"December 7 · 12:40 AM",
+ image:"https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200",
+ intro:`The Night Express is travelling through the countryside.
+ Samuel Grant, a famous journalist, is found dead in a locked compartment.
+ The train cannot stop until the next station.
+ Every passenger is a suspect.
+ Daniel says the killer must still be on the train.`,
+ story:`Samuel had spent months investigating the mysterious Room 404.
+ He had collected documents connecting three previous crimes.
+ Before his death, he sent a message:
+ "THE DETECTIVE IS NOT INVESTIGATING THE CRIMES. HE IS CLEANING THEM UP."`,
+ suspects:[
+  ["Anna Bell","Passenger","She claims she slept through everything."],
+  ["Victor Lane","Train conductor","He had access to every compartment."],
+  ["David Cole","Journalist","He was travelling with Samuel."],
+  ["Grace Miller","Businesswoman","She had a personal connection to the victim."]
+ ],
+ dialogues:[
+  ["I heard a strange noise in the corridor.","Samuel looked worried.","The detective asked me to change compartments."],
+  ["The compartment was locked.","Nobody entered through the main door.","Someone had a master key."],
+  ["Samuel had evidence against someone powerful.","He told me to keep a copy.","The evidence was meant for the police, not Daniel."],
+  ["I met Samuel years ago.","He had a black envelope.","The detective was carrying the same envelope."]
+ ],
+ clues:[
+  ["Black envelope","Inside is a list of names connected to the previous murders."],
+  ["Compartment key","The master key was signed out under Daniel's name."],
+  ["Final photograph","Daniel is pictured with Samuel outside the hotel before the first murder."]
+ ],
+ culprit:1,
+ solution:"Victor Lane",
+ ending:"Victor admits he helped someone access the locked compartment and concealed the evidence. He was paid to keep silent. He gives you the black envelope's second page. It contains one final name: Daniel Blackwood."
+},
+{
+ title:"THE FINAL WITNESS",
+ location:"Room 404",
+ victim:"Daniel Blackwood",
+ date:"December 23 · 11:59 PM",
+ image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200",
+ intro:`Your final investigation brings you back to the Blackwood Hotel.
+ The fourth floor has been reopened.
+ Room 404 stands at the end of a dark corridor.
+ Inside, a body is waiting.
+ It is Detective Daniel Blackwood.
+ Or at least, that is what the message says.
+ The door closes behind you.`,
+ story:`You have spent weeks following Daniel's investigations.
+ Every murder seemed separate.
+ Every suspect had a motive.
+ But the evidence has been pointing to the same person from the beginning.
+ Someone has been directing the investigations, choosing the suspects, and deciding which evidence survives.
+ Now you must discover the truth.`,
+ suspects:[
+  ["Sarah Williams","Hotel manager","She knows what happened during the first murder."],
+  ["Emily Rose","Witness","She has kept a secret about Daniel for years."],
+  ["Michael Stone","Former security guard","He has the original hotel footage."],
+  ["Daniel Blackwood","The detective","He knows every detail of all five crimes."]
+ ],
+ dialogues:[
+  ["Daniel told me to keep quiet.","He knew Alexander would be there.","I was afraid of what he could do."],
+  ["I found an old photograph.","Daniel was at the hotel ten years ago.","He told me the truth would destroy everyone."],
+  ["I kept a copy of the footage.","The detective entered Room 404 before the first murder.","He was wearing a different identity."],
+  ["You've finally arrived.","You followed every clue I wanted you to find.","You should have stopped investigating."]
+ ],
+ clues:[
+  ["The original identity","Daniel Blackwood used a different name ten years ago."],
+  ["Five crime files","Every investigation was secretly planned from Daniel's office."],
+  ["The final recording","Daniel admits he committed the final murder and arranged the earlier crimes."]
+ ],
+ culprit:3,
+ solution:"Daniel Blackwood",
+ ending:"The detective stops smiling. He admits he orchestrated the five crimes, manipulated the suspects, and personally killed the final witness. He created the investigations to destroy every person who knew his real identity. The detective was never trying to find the murderer. He was trying to erase himself from the story."
+}
+];
 
-  <header class="topbar">
-    <div class="brand">ROOM <span>404</span></div>
-    <div class="top-status" id="topStatus">THE GRAND BELL HOTEL</div>
-    <button class="small-button" id="soundButton" type="button">SOUND: OFF</button>
-  </header>
+let player="";
+let current=0;
+let found=cases.map(()=>[]);
+let questioned=cases.map(()=>[]);
+let solved=cases.map(()=>false);
+let scene="";
 
-  <main>
-    <section id="startScreen" class="screen start-screen">
-      <div class="hero-image"></div>
-      <div class="hero-content">
-        <p class="eyebrow">A CINEMATIC DETECTIVE EXPERIENCE</p>
-        <h1>ROOM <span>404</span></h1>
-        <p class="tagline">THE HOTEL NEVER FORGETS.</p>
-        <p class="intro">
-          Seven days ago, a guest disappeared. Tonight, someone has invited
-          you to discover what happened.
-        </p>
+const $=id=>document.getElementById(id);
+const content=$("content");
+const choices=$("choices");
 
-        <label for="playerName">DETECTIVE NAME</label>
-        <input id="playerName" type="text" maxlength="18" value="Lily">
+function render(html,buttons=[]){
+ content.innerHTML=html;
+ choices.innerHTML="";
+ buttons.forEach(b=>{
+  const btn=document.createElement("button");
+  btn.textContent=b.label;
+  btn.disabled=!!b.disabled;
+  btn.onclick=b.action;
+  choices.appendChild(btn);
+ });
+}
 
-        <button class="main-button" id="startButton" type="button">
-          BEGIN INVESTIGATION
-        </button>
-        <p class="tiny-note">HEADPHONES RECOMMENDED • PLAY IN FULL SCREEN</p>
-      </div>
-    </section>
+function hero(url){
+ $("hero").style.backgroundImage=
+ `linear-gradient(0deg,#121217,transparent),url("${url}")`;
+}
 
-    <section id="gameScreen" class="screen hidden">
-      <div class="game-heading">
-        <div>
-          <p class="eyebrow" id="chapterLabel">CHAPTER 01</p>
-          <h2 id="sceneTitle">The Arrival</h2>
-        </div>
-        <div class="level-counter" id="levelCounter">LEVEL 1 / 8</div>
-      </div>
+function update(){
+ $("topbar").hidden=false;
+ $("levelText").textContent=`CASE 0${current+1} / 05`;
+ $("playerText").textContent=`INVESTIGATOR: ${player}`;
+ $("progressText").textContent=
+ `${solved.filter(Boolean).length} / 5 CASES SOLVED`;
 
-      <div class="progress-track">
-        <div id="progressBar" class="progress-bar"></div>
-      </div>
+ const c=cases[current];
+ const evidence=$("evidence");
+ evidence.innerHTML="";
+ c.clues.forEach((item,i)=>{
+  const el=document.createElement("span");
+  el.className="clue "+(found[current].includes(i)?"found":"");
+  el.textContent=found[current].includes(i)?"✓ "+item[0]:"? "+item[0];
+  evidence.appendChild(el);
+ });
+ $("progressBar").style.width=
+ (found[current].length/c.clues.length*100)+"%";
+ $("evidencePanel").hidden=false;
+}
 
-      <div class="game-layout">
-        <div class="story-panel">
-          <div class="scene-image-wrap">
-            <img id="sceneImage" src="" alt="Scene from the Grand Bell Hotel">
-            <div class="image-caption" id="imageCaption"></div>
-          </div>
-          <div class="story-text" id="storyText"></div>
-          <div class="speaker-line" id="speakerLine"></div>
-          <div class="dialogue" id="dialogueText"></div>
+function begin(){
+ hero("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200");
+ render(`
+ <div class="small">AN INTERACTIVE DETECTIVE THRILLER</div>
+ <h1>ROOM 404</h1>
+ <h2>Five Crimes. One Killer.</h2>
+ <p>Five murders. Five locations. Dozens of secrets.</p>
+ <p>You will investigate every crime alongside Detective Daniel Blackwood.
+ But be careful. The person helping you might be the person you are looking for.</p>
+ <p>Enter your investigator's name to begin.</p>
+ <input id="name" placeholder="Your name...">
+ `,[{label:"START THE INVESTIGATION",action:()=>{
+  player=$("name").value.trim();
+  if(!player){alert("Enter your name first.");return;}
+  showCase();
+ }}]);
+}
 
-          <div id="typingArea" class="typing-area hidden">
-            <label for="playerReply">WHAT DO YOU SAY?</label>
-            <textarea id="playerReply" rows="3" placeholder="Type your response..."></textarea>
-            <button id="submitReply" class="main-button" type="button">SEND RESPONSE</button>
-            <p class="tiny-note" id="replyHint">Your response may affect what happens next.</p>
-          </div>
+function showCase(){
+ update();
+ const c=cases[current];
+ hero(c.image);
+ render(`
+ <div class="small">CASE 0${current+1} · ${c.location}</div>
+ <h2>${c.title}</h2>
+ <p><b>Victim:</b> ${c.victim}</p>
+ <p><b>Incident:</b> ${c.date}</p>
+ <p>${c.intro}</p>
+ <div class="dialogue">DETECTIVE DANIEL: "Ready, ${player}? We have a crime to solve."</div>
+ <p>${c.story}</p>
+ `,[
+  {label:"ENTER THE CRIME SCENE",action:crimeScene},
+  {label:"VIEW INVESTIGATION FILE",action:investigation}
+ ]);
+}
 
-          <div id="choices" class="choices"></div>
-        </div>
+function crimeScene(){
+ scene="crime";
+ update();
+ const c=cases[current];
+ hero(c.image);
+ render(`
+ <div class="small">INVESTIGATION · ${c.location}</div>
+ <h2>The Crime Scene</h2>
+ <p>${c.victim} is at the centre of the investigation.</p>
+ <p>Look carefully. Every piece of evidence could change your conclusion.</p>
+ <div class="dialogue">DANIEL: "Don't rush. A good detective notices what everyone else ignores."</div>
+ `,[
+  {label:"SEARCH FOR EVIDENCE",action:investigation},
+  {label:"QUESTION THE SUSPECTS",action:suspectList},
+  {label:"ACCUSE THE KILLER",action:accusation}
+ ]);
+}
 
-        <aside class="side-panel">
-          <div class="side-card detective-card">
-            <p class="eyebrow">INVESTIGATING</p>
-            <h3 id="detectiveName">Lily</h3>
-            <p>Independent Detective</p>
-          </div>
+function investigation(){
+ update();
+ const c=cases[current];
+ hero(c.image);
+ let html=`
+ <div class="small">EVIDENCE ROOM</div>
+ <h2>Search the crime scene</h2>
+ <p>There are ${c.clues.length} important pieces of evidence.</p>
+ <div class="cards">`;
+ c.clues.forEach((clue,i)=>{
+  html+=`<div class="card">
+   <h3>${found[current].includes(i)?"✓ ":""}${clue[0]}</h3>
+   <p>${found[current].includes(i)?clue[1]:"This evidence has not been examined yet."}</p>
+  </div>`;
+ });
+ html+="</div>";
+ render(html,c.clues.map((clue,i)=>({
+  label:found[current].includes(i)?"✓ "+clue[0]:"Examine: "+clue[0],
+  disabled:found[current].includes(i),
+  action:()=>collect(i)
+ })).concat([
+  {label:"RETURN TO INVESTIGATION",action:crimeScene}
+ ]));
+}
 
-          <div class="side-card">
-            <div class="side-title">
-              <h3>CASE FILE</h3>
-              <span id="evidenceCount">0/8</span>
-            </div>
-            <div id="evidenceList" class="evidence-list">
-              <p class="empty-evidence">No evidence collected yet.</p>
-            </div>
-          </div>
+function collect(i){
+ found[current].push(i);
+ update();
+ const clue=cases[current].clues[i];
+ hero(cases[current].image);
+ render(`
+ <div class="small">NEW EVIDENCE FOUND</div>
+ <h2>${clue[0]}</h2>
+ <div class="dialogue">${clue[1]}</div>
+ <p>You add the evidence to your investigation file.</p>
+ `,[
+  {label:"SEARCH AGAIN",action:investigation},
+  {label:"QUESTION SUSPECTS",action:suspectList},
+  {label:"RETURN TO SCENE",action:crimeScene}
+ ]);
+}
 
-          <div class="side-card">
-            <h3>INVESTIGATION NOTES</h3>
-            <p id="notesText">Someone disappeared from Room 404. Find out why.</p>
-          </div>
+function suspectList(){
+ update();
+ const c=cases[current];
+ hero(c.image);
+ let html=`<div class="small">INTERROGATION ROOM</div>
+ <h2>Question the suspects</h2>
+ <p>Every person has something to hide.</p><div class="cards">`;
+ c.suspects.forEach((s,i)=>{
+  html+=`<div class="card">
+   <h3>${s[0]}</h3><p>${s[1]}</p>
+   <p>${s[2]}</p>
+   <p class="small">${questioned[current].includes(i)?"INTERVIEWED":"NOT INTERVIEWED"}</p>
+  </div>`;
+ });
+ html+="</div>";
+ render(html,c.suspects.map((s,i)=>({
+  label:(questioned[current].includes(i)?"Interview again: ":"Question: ")+s[0],
+  action:()=>interview(i)
+ })).concat([
+  {label:"RETURN TO SCENE",action:crimeScene}
+ ]));
+}
 
-          <button id="caseButton" class="secondary-button" type="button">VIEW FULL CASE FILE</button>
-          <button id="restartButton" class="text-button" type="button">RESTART GAME</button>
-        </aside>
-      </div>
-    </section>
+function interview(i){
+ const c=cases[current];
+ questioned[current].push(i);
+ update();
+ hero(c.image);
+ render(`
+ <div class="small">INTERROGATION · ${c.suspects[i][1]}</div>
+ <h2>${c.suspects[i][0]}</h2>
+ <p>${c.suspects[i][2]}</p>
+ <div class="dialogue">"${c.dialogues[i][0]}"</div>
+ <div class="dialogue">"${c.dialogues[i][1]}"</div>
+ <div class="dialogue">"${c.dialogues[i][2]}"</div>
+ <p>How do you respond?</p>
+ `,[
+  {label:"Ask for more details",action:()=>response(i,0)},
+  {label:"Confront them about the evidence",action:()=>response(i,1)},
+  {label:"End the interrogation",action:suspectList}
+ ]);
+}
 
-    <section id="caseScreen" class="screen hidden">
-      <div class="case-page">
-        <p class="eyebrow">CONFIDENTIAL DOCUMENT</p>
-        <h2>INVESTIGATION FILE</h2>
-        <p class="case-subtitle">THE DISAPPEARANCE OF SARAH WILLIAMS</p>
-        <div id="fullEvidence" class="full-evidence"></div>
-        <button id="backToGame" class="main-button" type="button">RETURN TO INVESTIGATION</button>
-      </div>
-    </section>
+function response(i,type){
+ const c=cases[current];
+ hero(c.image);
+ render(`
+ <h2>A Difficult Question</h2>
+ <div class="dialogue">
+ ${type===0?
+  "The suspect looks away. \"I've told you everything I know. Please, I want to go home.\"":
+  "The suspect becomes silent. \"Where did you find that? Who else knows about this?\""}
+ </div>
+ <p>You notice the suspect is hiding something, but you need more evidence.</p>
+ `,[
+  {label:"Ask another suspect",action:suspectList},
+  {label:"Examine the evidence",action:investigation},
+  {label:"Return to Daniel",action:crimeScene}
+ ]);
+}
 
-    <section id="endScreen" class="screen hidden">
-      <div class="ending-content">
-        <p class="eyebrow">INVESTIGATION COMPLETE</p>
-        <h1 id="endingTitle">THE TRUTH</h1>
-        <div id="endingImage" class="ending-image"></div>
-        <p id="endingText"></p>
-        <div class="ending-stats" id="endingStats"></div>
-        <button id="playAgainButton" class="main-button" type="button">PLAY AGAIN</button>
-      </div>
-    </section>
-  </main>
+function accusation(){
+ update();
+ const c=cases[current];
+ hero(c.image);
+ if(found[current].length<c.clues.length){
+  render(`
+   <div class="small">INVESTIGATION INCOMPLETE</div>
+   <h2>Not so fast, detective.</h2>
+   <p>You still have evidence to collect.</p>
+   <p>Find all ${c.clues.length} pieces of evidence before making your final accusation.</p>
+  `,[{label:"RETURN TO INVESTIGATION",action:investigation}]);
+  return;
+ }
+ render(`
+  <div class="small">FINAL DECISION</div>
+  <h2>Who is the murderer?</h2>
+  <p>You have collected every piece of evidence.</p>
+  <p>Daniel waits beside you.</p>
+  <div class="dialogue">DANIEL: "Choose carefully. Once you make an accusation, there is no going back."</div>
+ `,c.suspects.map((s,i)=>({
+  label:"Accuse "+s[0],
+  action:()=>accuse(i)
+ })));
+}
 
-  <footer>
-    <span>ROOM 404</span> — SOME SECRETS SHOULD NEVER BE DISCOVERED.
-  </footer>
+function accuse(i){
+ const c=cases[current];
+ hero(c.image);
+ if(i!==c.culprit){
+  render(`
+   <div class="small">WRONG ACCUSATION</div>
+   <h2>The evidence doesn't agree.</h2>
+   <p>You accuse ${c.suspects[i][0]}, but the story does not match the evidence.</p>
+   <p>Daniel watches you silently.</p>
+   <div class="dialogue">DANIEL: "Are you sure? Think about what you discovered."</div>
+  `,[
+   {label:"RECONSIDER YOUR ACCUSATION",action:accusation},
+   {label:"REVIEW THE EVIDENCE",action:investigation}
+  ]);
+  return;
+ }
+ solved[current]=true;
+ update();
+ render(`
+  <div class="small">CASE SOLVED</div>
+  <h2>${c.solution}</h2>
+  <p>${c.ending}</p>
+  <div class="dialogue">
+   DETECTIVE DANIEL: "Interesting work, ${player}. But don't forget...
+   there are still more crimes to solve."
+  </div>
+  <p class="warning">A new case is waiting.</p>
+ `,[
+  {label:current===4?"REVEAL THE FINAL TRUTH":"UNLOCK THE NEXT CASE",action:next}
+ ]);
+}
 
-  <script src="script.js"></script>
+function next(){
+ if(current===4){
+  finalEnding();
+  return;
+ }
+ current++;
+ showCase();
+}
+
+function finalEnding(){
+ hero("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200");
+ $("evidencePanel").hidden=true;
+ $("topbar").hidden=true;
+ render(`
+ <div class="small">THE FINAL CHAPTER · TRUE ENDING</div>
+ <h1>ROOM 404</h1>
+ <h2>THE DETECTIVE WAS THE KILLER.</h2>
+ <p>Five crimes.</p>
+ <p>Five victims.</p>
+ <p>Five investigations.</p>
+ <p>And one person who was always there.</p>
+ <div class="dialogue">
+ DANIEL: "You finally understand, ${player}."
+ <br><br>
+ "I chose the suspects. I controlled the evidence. I knew what every witness would say."
+ <br><br>
+ "I didn't investigate these murders. I used you to make sure nobody could ever connect them to me."
+ </div>
+ <p>You look at the five investigation files.</p>
+ <p>Every clue. Every conversation. Every false lead.</p>
+ <p>Daniel was behind it all.</p>
+ <h2>THE FINAL RECORDING</h2>
+ <p>A recording begins playing from the detective's desk.</p>
+ <div class="dialogue">
+ "If you're listening to this, you have discovered the truth.
+ Room 404 was never just a room.
+ It was where everything began."
+ </div>
+ <p>Suddenly, the lights go out.</p>
+ <h2 class="warning">END OF PART ONE</h2>
+ <p>But one question remains...</p>
+ <p>Who was the person who sent you the original invitation?</p>
+ `,[
+  {label:"PLAY AGAIN",action:()=>location.reload()}
+ ]);
+}
+
+begin();
+</script>
 </body>
 </html>
 
