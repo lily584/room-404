@@ -1,391 +1,1261 @@
 
-const cases = [
-  {
-    title: "THE LOCKED ROOM",
-    subtitle: "A sealed study. A missing key. Four people with reasons to lie.",
-    victim: "Alexander Blackwood",
-    location: "BLACKWOOD MANOR — PRIVATE STUDY",
-    story: "Wealthy collector Alexander Blackwood was found dead inside his study. The door was locked from the inside, and the only window was bolted. A rare pocket watch has disappeared. Someone wants the police to believe this was impossible — but the room is full of small mistakes.",
-    clues: [
-      ["⌚", "The Stopped Watch", "Alexander's watch stopped at 10:15. The glass is cracked, but the hands were moved by someone after the incident."],
-      ["🗝️", "The Duplicate Key", "A thin scratch beside the lock suggests a duplicate key was used. The original key was found on the desk."],
-      ["🧵", "The Blue Thread", "A strand of dark-blue fabric is caught on the broken drawer. It matches the lining of a visitor's coat."]
-    ],
-    suspects: [
-      ["Eleanor Blackwood", "The victim's daughter", "She says she was in the garden and heard nothing.", "I was outside. Father and I argued, but I left before ten.", "A gardener saw you near the study door.", "I went back for my bracelet. I didn't go inside.", "Why was your bracelet in the locked drawer?", "I... I was searching for the will. I never hurt him."],
-      ["Daniel Hayes", "The family lawyer", "He handled the estate and knew the study's security.", "I was at my office all evening. Alexander trusted me.", "Your coat has the same blue thread found in the drawer.", "It must have come from the old chair. I haven't been near that room.", "You had access to the duplicate key.", "I made a copy for emergencies. Alexander asked me to."],
-      ["Margaret", "The housekeeper", "She has worked at the manor for twenty years.", "I was preparing the guest rooms. I heard a crash.", "You knew the study's spare key location.", "I cleaned that room every morning. I know where everything is.", "Why did you hide the broken glass?", "I was afraid they'd blame me. I didn't kill him."],
-      ["Thomas Reed", "The groundskeeper", "He was recently threatened with dismissal.", "I was fixing the east gate. Ask anyone.", "The gate camera shows nobody there.", "I took a break. I needed to speak to Alexander about my wages.", "You were seen carrying a small metal case.", "It was my toolbox. I swear I never entered the study."]
-    ],
-    killer: 1,
-    reveal: "Daniel used his knowledge of the estate and a duplicate key. The blue thread from his coat caught on the drawer as he searched for the missing watch."
-  },
+// ==========================================
+// ROOM 404 - THE FIVE IDENTITIES
+// MAIN GAME SYSTEM
+// ==========================================
 
-  {
+let currentLevel = 0;
+let collectedEvidence = [];
+let decisions = [];
+let mistakes = 0;
+
+const levels = [
+
+{
+    title: "THE SILENT ROOM",
+    location: "BLACKWOOD HOTEL - ROOM 404",
+    identity: "ADRIAN VALE",
+
+    image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85",
+
+    story: `At 2:13 AM, police discover a mysterious crime inside Room 404.
+
+    The victim is Eleanor Hayes, a famous journalist who was investigating
+    a series of disappearances.
+
+    The room is locked from the inside.
+
+    There is no sign of forced entry.
+
+    Her phone is missing. The mirror is broken.
+    A strange message is written on the bathroom wall:
+
+    "THE FIRST IDENTITY IS ALWAYS THE EASIEST TO FORGET."
+
+    You notice something strange.
+
+    The hotel reception claims that nobody entered Room 404 that night.
+
+    But the security camera shows a shadow standing outside the room.
+
+    And the shadow appears to have no face.`,
+
+    decision: "You are standing in the hotel corridor. The elevator suddenly opens. What do you do?",
+
+    choices: [
+        "Enter the elevator and investigate.",
+        "Search the dark corridor first.",
+        "Return to reception and question the manager."
+    ],
+
+    suspects: [
+        {
+            name: "Adrian Vale",
+            age: "35 years old • Hotel Manager",
+            role: "LAST PERSON TO SEE THE VICTIM",
+            image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85",
+            description: `Adrian manages Blackwood Hotel. He says he was in his office all night.
+
+            However, the hotel cameras stopped working shortly before the crime.
+
+            He claims Eleanor was a regular guest, but he refuses to explain
+            why her name was removed from the hotel records.`,
+            secret: "SECRET: He has a second hotel key that does not appear in the official records."
+        },
+        {
+            name: "Clara Bennett",
+            age: "29 years old • Photographer",
+            role: "THE VICTIM'S FRIEND",
+            image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85",
+            description: `Clara says she visited Eleanor to discuss a photograph.
+
+            She was seen arguing with the victim several hours before
+            the incident.
+
+            Her photographs contain an image of someone standing
+            behind the hotel building.`,
+            secret: "SECRET: Clara deleted three photographs from her camera."
+        },
+        {
+            name: "Daniel Cross",
+            age: "41 years old • Security Guard",
+            role: "SECURITY ROOM ACCESS",
+            image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85",
+            description: `Daniel was responsible for the night security shift.
+
+            He insists that the cameras were damaged by the storm.
+
+            But he was found carrying a small piece of broken glass
+            from Room 404.`,
+            secret: "SECRET: Daniel received an anonymous envelope that evening."
+        }
+    ],
+
+    evidence: [
+        {
+            name: "THE BROKEN MIRROR",
+            image: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&q=85",
+            description: `A large mirror was shattered into hundreds of pieces.
+
+            On the back of one piece, someone scratched the number 17.
+
+            The handwriting resembles the message found in the bathroom.`
+        },
+        {
+            name: "THE MISSING KEY",
+            image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=85",
+            description: `A photograph of an old brass key is discovered under the bed.
+
+            It has the number 404 engraved on it.
+
+            The key is not listed in the hotel's inventory.`
+        },
+        {
+            name: "THE LAST PHOTOGRAPH",
+            image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=85",
+            description: `The photograph shows a mysterious figure outside the hotel.
+
+            A reflection in the window reveals a second person.
+
+            Someone was watching Eleanor before the crime.`
+        }
+    ],
+
+    correct: "Adrian Vale",
+
+    reveal: `You accuse Adrian Vale.
+
+    He remains silent for several seconds.
+
+    Then he smiles.
+
+    "You are smarter than the others, Detective."
+
+    He reveals that his real name is not Adrian Vale.
+
+    His identity was created only six months ago.
+
+    Before the police can question him further, he disappears.
+
+    On his desk, you discover another photograph.
+
+    It shows a different crime scene.
+
+    On the back, there is a handwritten message:
+
+    "ONE DOWN. FOUR TO GO."
+
+    The next identity is already waiting.`
+},
+
+{
     title: "THE LAST TRAIN",
-    subtitle: "A midnight platform. A vanished passenger. A timetable that does not add up.",
-    victim: "Victor Laurent",
-    location: "NORTHGATE STATION — PLATFORM 6",
-    story: "Businessman Victor Laurent was discovered in an empty carriage after the final train. His briefcase was missing, and the station clock was seven minutes slow. Three witnesses claim they never saw him board. One of them is lying about the train itself.",
-    clues: [
-      ["🎫", "The Torn Ticket", "A ticket for the earlier service is torn in half. The time printed on it contradicts the station log."],
-      ["📱", "The Unsent Message", "Victor's phone contains a draft: 'You said the documents would be safe. I know what you did.'"],
-      ["🧳", "The Briefcase Mark", "A clean rectangle in the dust shows where a briefcase was removed from the luggage rack."]
-    ],
-    suspects: [
-      ["Sophie Martin", "A fellow passenger", "She says Victor never entered her carriage.", "I was reading. I didn't notice anyone.", "A passenger remembers you speaking to Victor.", "He asked me for directions. That's all.", "Why did you tell staff you boarded the later train?", "I panicked. I missed the first one and didn't want anyone to know."],
-      ["Robert Mills", "Station supervisor", "He controls platform access and the departure logs.", "The records are accurate. I was in the control room.", "The station clock was seven minutes slow.", "The clock has been unreliable for weeks. I filed a repair request.", "Who changed the platform log?", "I corrected a clerical error. I didn't touch Victor."],
-      ["Adrian Cole", "Victor's business partner", "He was due to meet Victor about confidential documents.", "We cancelled our meeting. I went straight home.", "Victor's draft message mentions someone promising the documents were safe.", "He was accusing everyone. We had a disagreement about a contract.", "Your access card opened the staff corridor.", "I came back for my phone. I didn't meet Victor."],
-      ["Isabella Cruz", "Food kiosk owner", "Her kiosk faces the platform entrance.", "I closed before the last train. I saw nothing.", "A receipt shows a purchase after closing time.", "I left the till open for a regular customer.", "Was Victor that customer?", "I don't know. A man in a dark coat paid cash."]
-    ],
-    killer: 2,
-    reveal: "Adrian arranged the meeting, used the staff corridor and took Victor's briefcase. The altered timetable was meant to make the meeting appear impossible."
-  },
+    location: "NORTH STATION - PLATFORM 9",
+    identity: "VICTOR BLACK",
 
-  {
-    title: "THE SILENT WEDDING",
-    subtitle: "A celebration ends in silence. The wedding photographs reveal a hidden argument.",
-    victim: "Leyla Demir",
-    location: "DEMIR ESTATE — WEDDING HALL",
-    story: "Bride Leyla Demir was found dead before the final dance. The guests heard a glass break, but the music never stopped. A page has been torn from the wedding planner's notebook. Everyone insists the evening was perfect — except the photographs tell another story.",
-    clues: [
-      ["🥂", "The Broken Glass", "A crystal glass was broken near the service door. Its rim has a trace of dark lipstick."],
-      ["📷", "The Photograph", "A wedding photo shows someone entering the corridor moments before the music changed."],
-      ["📖", "The Torn Planner Page", "The missing page contained a note: 'Meet me alone. I know about the letter.'"]
-    ],
-    suspects: [
-      ["Emre Kaya", "The groom", "He says he stayed with the guests throughout the evening.", "I never left the dance floor. Everyone saw me.", "The photograph shows you in the corridor.", "That isn't me. The lighting makes it difficult to tell.", "The torn note mentions a letter you wrote.", "Leyla found it. I wanted to explain, not hurt her."],
-      ["Selin Demir", "The bride's sister", "She helped organise the wedding and knew the schedule.", "I was with the photographer all night.", "The photographer says you disappeared for a few minutes.", "I was fixing my dress. I didn't want to ruin the pictures.", "Why did you hide the planner?", "Leyla asked me to keep it private. I was protecting her."],
-      ["Murat", "The wedding singer", "He controlled the music and could cover sounds.", "I kept singing. I didn't even know anything happened.", "The music changed at the exact moment the corridor photo was taken.", "The playlist was automatic. I had no control.", "You had a copy of the service-door key.", "The staff gave it to me so I could bring in equipment."],
-      ["Nadia", "The wedding planner", "She had access to every room and every guest list.", "I was checking the hall arrangements.", "You tore a page from your own planner.", "Leyla asked me to remove it. It was personal.", "What was written on it?", "A secret about the family. I promised not to repeat it."]
-    ],
-    killer: 0,
-    reveal: "Emre followed Leyla into the corridor after she confronted him about the letter. The photograph and his changing story place him there."
-  },
+    image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1200&q=85",
 
-  {
-    title: "THE MISSING WITNESS",
-    subtitle: "A witness disappears before court. The people protecting him have their own secrets.",
-    victim: "Michael Carter",
-    location: "RIVERSIDE HOTEL — ROOM 218",
-    story: "Michael Carter, a key witness in a corruption trial, was found dead in his hotel room. The security footage skips a short section, and his signed statement is missing. His sister says he was frightened — not of the people he was testifying against, but of someone he trusted.",
-    clues: [
-      ["📼", "The Missing Footage", "The hotel recording has a gap. The system was accessed with an authorised staff code."],
-      ["✉️", "The Unsent Letter", "Michael wrote: 'If anything happens, check who signed the transfer order.'"],
-      ["🔑", "The Service Key", "A service key was found beneath the desk. It belongs to the hotel's management office."]
-    ],
-    suspects: [
-      ["Laura Carter", "The victim's sister", "She says Michael planned to leave town.", "He was scared. I told him to go to the police.", "The letter says he feared someone he trusted.", "He didn't tell me everything. I was trying to help.", "Did you sign his transfer papers?", "No. I don't work at the hotel."],
-      ["Victor Hale", "Hotel manager", "He had access to security systems and room records.", "I was at a charity dinner all evening.", "Your staff code accessed the camera system.", "My deputy knows the code. Many people use it.", "Who authorised the room transfer?", "I signed a routine form. I didn't know Michael was involved."],
-      ["James Porter", "Court security officer", "He was assigned to protect Michael before the trial.", "I left my shift when Michael said he was safe.", "The transfer order carries your signature.", "I was told to move him. It was an official instruction.", "Who gave you that instruction?", "I can't say. I thought it was for his protection."],
-      ["The Observer", "Unknown caller", "A mysterious person contacted Michael repeatedly.", "You don't know who I am.", "Your calls appear on Michael's phone.", "He wanted information. I gave him what I could.", "Did you order James to move him?", "I gave an instruction. I never expected this to happen."]
-    ],
-    killer: 2,
-    reveal: "James carried out the transfer that left Michael exposed. But the signed order points to a hidden organiser — the Observer — who is connected to the other cases."
-  },
+    story: `Three weeks after the Blackwood incident, a train arrives at North Station.
 
-  {
-    title: "ROOM 404",
-    subtitle: "The final file. Every clue points back to the person asking the questions.",
-    victim: "The Five Victims",
-    location: "CONFIDENTIAL ARCHIVE — FILE 404",
-    story: "A sealed archive contains copies of evidence from all four investigations. The same mark appears in every file: a small black square with the number 404. The chief has vanished. The Observer has sent one final message: 'Look at the reports you signed.'",
-    clues: [
-      ["📁", "The Altered Reports", "Each case report contains a change made after the detective submitted it. The edits came from the detective's own terminal."],
-      ["🖋️", "The Familiar Ink", "The same rare ink appears on the planted notes in all five cases. A matching bottle is listed in the detective's personal effects."],
-      ["🗝️", "The Archive Key", "The archive key was checked out under the detective's name — on a day the detective claimed to be elsewhere."]
+    One passenger is discovered missing.
+
+    His name is Thomas Reed, a detective who investigated Eleanor's disappearance.
+
+    His suitcase is still on the train.
+
+    His ticket is dated for tomorrow.
+
+    The conductor remembers seeing Thomas speaking to a stranger.
+
+    Nobody can describe the stranger's face.
+
+    A message is found inside the suitcase:
+
+    "THE SECOND IDENTITY NEVER BOARDS ALONE."
+
+    The station clock has stopped at 3:17 AM.
+
+    Every passenger has a different story.`,
+
+    decision: "The train is about to leave. What will you do?",
+
+    choices: [
+        "Board the train and search every carriage.",
+        "Question the conductor.",
+        "Investigate the abandoned platform."
     ],
+
     suspects: [
-      ["The Detective", "Lead investigator", "Your own reports place you at the centre of every case.", "I was assigned to solve these murders. Nothing more.", "The edits were made from your terminal.", "Someone must have used my credentials.", "The archive key was checked out in your name.", "I don't remember taking it. The records can be forged."],
-      ["The Police Chief", "Head of the division", "The chief authorised the five investigations.", "I wanted the truth. I never chose the detective.", "You approved every assignment.", "I was following the evidence. I didn't know what it meant.", "Why did you disappear?", "I was trying to survive long enough to expose the truth."],
-      ["The Archivist", "Keeper of sealed files", "The archivist preserved evidence from every crime scene.", "I only store what I am given.", "The reports were altered after they reached your desk.", "I noticed the changes. I was ordered not to speak.", "Who gave the order?", "The detective. I have the signed instruction."],
-      ["The Observer", "Unknown identity", "The Observer has appeared in every investigation.", "You have finally reached the right room.", "You knew details that were never made public.", "I was watching the person who created the crimes.", "Who is that person?", "Read the first report again. Look at the signature."]
+        {
+            name: "Victor Black",
+            age: "38 years old • Train Conductor",
+            role: "THE LAST PERSON TO SEE THOMAS",
+            image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85",
+            description: `Victor claims Thomas left the train at the previous station.
+
+            However, the station records show no departure.
+
+            He keeps checking his watch even though it has stopped.`,
+            secret: "SECRET: He has a photograph of Thomas taken after the train arrived."
+        },
+        {
+            name: "Sophie Miller",
+            age: "31 years old • Passenger",
+            role: "MYSTERIOUS WITNESS",
+            image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=85",
+            description: `Sophie was sitting opposite Thomas.
+
+            She claims he never spoke to anyone.
+
+            But another passenger remembers hearing her whisper his name.`,
+            secret: "SECRET: Her ticket was purchased using a false identity."
+        },
+        {
+            name: "Robert Hayes",
+            age: "46 years old • Station Supervisor",
+            role: "CONTROLS THE STATION CAMERAS",
+            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85",
+            description: `Robert says the station cameras stopped recording because
+            of a power failure.
+
+            He was responsible for the camera system that night.
+
+            He refuses to open the control room.`,
+            secret: "SECRET: A recording was copied onto a private USB drive."
+        }
     ],
-    killer: 0,
-    reveal: "The detective orchestrated the five crimes, planted evidence and then led the investigations to erase every trace. Room 404 was never just a case number — it was the signature left behind."
-  }
+
+    evidence: [
+        {
+            name: "THE EMPTY TICKET",
+            image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85",
+            description: `The ticket belongs to Thomas.
+
+            The destination is not a real station.
+
+            It says: ROOM 404.`
+        },
+        {
+            name: "THE STOPPED WATCH",
+            image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=85",
+            description: `A broken watch is found beneath the seat.
+
+            Its hands are stopped at 3:17.
+
+            The same time appears in the first crime report.`
+        },
+        {
+            name: "THE HIDDEN RECORDING",
+            image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=85",
+            description: `The recording contains a distorted voice.
+
+            It says:
+
+            "Tell the detective the names are not real."`
+        }
+    ],
+
+    correct: "Victor Black",
+
+    reveal: `Victor finally admits that he used another name.
+
+    His identification papers are fake.
+
+    But when you ask about Adrian Vale, he laughs.
+
+    "Adrian? I have never met that man."
+
+    You place the photograph from Blackwood Hotel on the table.
+
+    Victor suddenly stops smiling.
+
+    Both photographs contain the same strange symbol.
+
+    Before he can explain, the lights go out.
+
+    When they return, Victor has vanished.
+
+    A new case file appears on your desk.
+
+    CASE 03.`
+},
+
+{
+    title: "THE HOUSE WITHOUT WINDOWS",
+    location: "WILLOW STREET - HOUSE 17",
+    identity: "DR. ELIAS MORGAN",
+
+    image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=85",
+
+    story: `A family disappears from an old house on Willow Street.
+
+    The neighbors report hearing music every night.
+
+    Police discover the house completely empty.
+
+    Four dinner plates are still on the table.
+
+    The fireplace is burning.
+
+    Every window has been covered from the inside.
+
+    In the basement, you discover a wall filled with photographs.
+
+    All the photographs show YOU.
+
+    Some were taken yesterday.
+
+    Some were taken years ago.
+
+    One photograph shows you standing outside the hotel.
+
+    Written beneath it:
+
+    "THE THIRD IDENTITY KNOWS YOUR NAME."`,
+
+    decision: "You hear footsteps coming from the basement. What will you do?",
+
+    choices: [
+        "Go downstairs immediately.",
+        "Search the bedrooms first.",
+        "Call for backup and wait outside."
+    ],
+
+    suspects: [
+        {
+            name: "Dr. Elias Morgan",
+            age: "52 years old • Psychiatrist",
+            role: "FAMILY DOCTOR",
+            image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85",
+            description: `Elias treated the missing family for several years.
+
+            He says the family suffered from unusual paranoia.
+
+            His medical records contain a missing page.`,
+            secret: "SECRET: He has a patient file with your detective badge number."
+        },
+        {
+            name: "Nora Wilson",
+            age: "27 years old • Neighbor",
+            role: "THE FIRST WITNESS",
+            image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=85",
+            description: `Nora lives opposite the house.
+
+            She claims she saw a person entering the basement.
+
+            Her description changes every time you question her.`,
+            secret: "SECRET: She has been receiving letters addressed to someone else."
+        },
+        {
+            name: "Peter Collins",
+            age: "43 years old • Former Owner",
+            role: "KNOWS THE HOUSE",
+            image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85",
+            description: `Peter sold the house shortly before the disappearance.
+
+            He insists the basement was empty when he left.
+
+            But he still has a key.`,
+            secret: "SECRET: His fingerprints appear on the photographs."
+        }
+    ],
+
+    evidence: [
+        {
+            name: "THE FAMILY PHOTOGRAPH",
+            image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=85",
+            description: `The family is standing outside the house.
+
+            A strange figure appears in the background.
+
+            The face has been scratched away.`
+        },
+        {
+            name: "THE MEDICAL FILE",
+            image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=600&q=85",
+            description: `The medical file contains three different names.
+
+            Each one has the same handwriting.
+
+            The final page has been removed.`
+        },
+        {
+            name: "THE BASEMENT KEY",
+            image: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=85",
+            description: `A key is discovered behind a photograph.
+
+            Its number is 404.
+
+            It opens a hidden compartment in the wall.`
+        }
+    ],
+
+    correct: "Dr. Elias Morgan",
+
+    reveal: `You discover that Dr. Elias Morgan is another false identity.
+
+    His medical records belong to several different people.
+
+    The handwriting matches the notes from the hotel and train station.
+
+    Inside the hidden compartment is a photograph of a man.
+
+    His face is visible for the first time.
+
+    Under the photograph:
+
+    "ELIAS VANE."
+
+    But the date of birth is missing.
+
+    You realize that someone has been watching your investigation
+    from the very beginning.
+
+    Someone knows where you live.`
+},
+
+{
+    title: "THE MIDNIGHT WEDDING",
+    location: "ST. MARTHA CHURCH",
+    identity: "JAMES HOLLOW",
+
+    image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+
+    story: `An old church receives an anonymous letter.
+
+    The letter describes a wedding that never happened.
+
+    Police arrive to discover the church decorated with flowers.
+
+    A wedding dress hangs in the center of the room.
+
+    Nobody knows who the bride is.
+
+    The priest claims he has never seen the dress before.
+
+    On the altar, there are five photographs.
+
+    Four belong to the victims of your previous investigations.
+
+    The fifth photograph belongs to YOU.
+
+    A recording begins playing.
+
+    A man's voice whispers:
+
+    "Detective, you are invited to the final wedding."`,
+
+    decision: "The church doors close behind you. What do you do?",
+
+    choices: [
+        "Examine the wedding dress.",
+        "Question the priest.",
+        "Follow the sound behind the altar."
+    ],
+
+    suspects: [
+        {
+            name: "James Hollow",
+            age: "44 years old • Priest",
+            role: "THE CHURCH PRIEST",
+            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85",
+            description: `James says the church was locked all night.
+
+            He denies knowing anything about the photographs.
+
+            However, his name appears on the back of every photograph.`,
+            secret: "SECRET: His official church records were created only two years ago."
+        },
+        {
+            name: "Isabella Rose",
+            age: "30 years old • Florist",
+            role: "DECORATED THE CHURCH",
+            image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=85",
+            description: `Isabella says someone ordered the flowers anonymously.
+
+            She was paid in cash.
+
+            She recognizes the detective from a photograph.`,
+            secret: "SECRET: She received instructions signed with the name Elias."
+        },
+        {
+            name: "Michael Stone",
+            age: "39 years old • Caretaker",
+            role: "HAS THE CHURCH KEYS",
+            image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85",
+            description: `Michael insists he did not enter the church.
+
+            A set of keys is missing from his office.
+
+            He seems frightened whenever you mention Room 404.`,
+            secret: "SECRET: He found a hidden room beneath the church."
+        }
+    ],
+
+    evidence: [
+        {
+            name: "THE WEDDING RING",
+            image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=85",
+            description: `An engraved ring contains the initials E.V.
+
+            The same initials appear on the back of the old photographs.`
+        },
+        {
+            name: "THE FIVE PHOTOGRAPHS",
+            image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=85",
+            description: `Every photograph shows a different identity.
+
+            The backgrounds reveal the same strange symbol.
+
+            All five photographs were developed in the same laboratory.`
+        },
+        {
+            name: "THE SECRET LETTER",
+            image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=85",
+            description: `The letter says:
+
+            "The fifth identity will be the last.
+
+            But the final victim has already entered the hotel."`
+        }
+    ],
+
+    correct: "James Hollow",
+
+    reveal: `James Hollow is the fourth identity.
+
+    His fingerprints match the evidence from the previous cases.
+
+    He finally gives you one clue:
+
+    "You are looking for a person who does not exist."
+
+    You find an old newspaper beneath the altar.
+
+    It contains an article about a man called Elias Vane.
+
+    The headline reads:
+
+    "MYSTERIOUS DISAPPEARANCE OF HOTEL OWNER."
+
+    The article was published twenty years ago.
+
+    The hotel in the photograph is Blackwood Hotel.
+
+    Your final destination is clear.
+
+    Room 404.`
+},
+
+{
+    title: "THE FINAL GUEST",
+    location: "BLACKWOOD HOTEL - ROOM 404",
+    identity: "ELIAS VANE",
+
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85",
+
+    story: `You return to Blackwood Hotel.
+
+    The building looks exactly as it did during your first investigation.
+
+    But something is different.
+
+    Every light is on.
+
+    Every door is open.
+
+    The reception desk contains five identity cards.
+
+    Adrian Vale.
+
+    Victor Black.
+
+    Dr. Elias Morgan.
+
+    James Hollow.
+
+    And one final name.
+
+    Elias Vane.
+
+    A telephone rings inside Room 404.
+
+    You answer.
+
+    A familiar voice speaks:
+
+    "Congratulations, Detective.
+
+    You found all my identities.
+
+    But you still haven't answered the most important question.
+
+    Why were you chosen?"
+
+    The door slowly opens.
+
+    Someone is standing inside.
+
+    And there is another photograph on the wall.
+
+    It shows YOU entering the hotel for the first time.
+
+    The photograph was taken before you received the envelope.`,
+
+    decision: "You are finally facing the last door. What will you do?",
+
+    choices: [
+        "Enter Room 404.",
+        "Search the reception desk for the truth.",
+        "Look for another exit."
+    ],
+
+    suspects: [
+        {
+            name: "Elias Vane",
+            age: "Unknown • Former Hotel Owner",
+            role: "THE ORIGINAL IDENTITY",
+            image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85",
+            description: `Elias Vane was the original owner of Blackwood Hotel.
+
+            Official records claim he disappeared twenty years ago.
+
+            His identity appears connected to every previous case.
+
+            Nobody knows his current location.`,
+            secret: "SECRET: All five identities share the same unusual handwriting."
+        },
+        {
+            name: "The Detective",
+            age: "Your own identity",
+            role: "THE PERSON WHO STARTED THE INVESTIGATION",
+            image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85",
+            description: `Your photograph appears in every crime scene.
+
+            Someone knew your movements before the investigation began.
+
+            Your name appears on an old hotel guest list.
+
+            But you have never stayed at Blackwood Hotel.`,
+            secret: "SECRET: Your name is written in the original Room 404 guestbook."
+        },
+        {
+            name: "The Unknown Guest",
+            age: "Unknown",
+            role: "THE LAST PERSON IN THE HOTEL",
+            image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=85",
+            description: `A mysterious guest has occupied Room 404 for twenty years.
+
+            No one remembers seeing this person arrive.
+
+            The hotel records show the room has never been vacant.`,
+            secret: "SECRET: The guest signed the register using your name."
+        }
+    ],
+
+    evidence: [
+        {
+            name: "THE ORIGINAL GUESTBOOK",
+            image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=85",
+            description: `The guestbook contains hundreds of names.
+
+            All five identities appear in the same handwriting.
+
+            The final entry is dated tomorrow.
+
+            It contains your name.`
+        },
+        {
+            name: "THE OLD HOTEL PHOTOGRAPH",
+            image: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=85",
+            description: `An old photograph shows Elias Vane standing outside the hotel.
+
+            His face is identical to the man in the four suspect photographs.
+
+            The identities were never separate people.`
+        },
+        {
+            name: "THE FINAL LETTER",
+            image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=85",
+            description: `The letter reads:
+
+            "Five crimes. Five names.
+
+            One person.
+
+            You were never investigating the killer.
+
+            You were investigating the reason I returned."`
+        }
+    ],
+
+    correct: "Elias Vane",
+
+    reveal: `You finally confront Elias Vane.
+
+    He stands in front of the broken mirror.
+
+    "You took your time, Detective."
+
+    You show him all the evidence.
+
+    Adrian Vale.
+
+    Victor Black.
+
+    Dr. Elias Morgan.
+
+    James Hollow.
+
+    Every identity was created by the same person.
+
+    Every crime was connected.
+
+    Every location was chosen deliberately.
+
+    Elias looks at the five identity cards.
+
+    "Names are easy to change. Memories are not."
+
+    He reveals that he was once the owner of Blackwood Hotel.
+
+    Twenty years ago, a mysterious incident happened in Room 404.
+
+    The official report was destroyed.
+
+    He disappeared, created new identities, and returned to repeat
+    the same pattern.
+
+    But there is one final mystery.
+
+    The first envelope was never sent by Elias.
+
+    It was already waiting for you.
+
+    Who sent it?
+
+    You turn around.
+
+    The hotel door closes.
+
+    The lights go out.
+
+    Your investigation is over.
+
+    Or perhaps...
+
+    It has only just begun.
+
+    ROOM 404.`
+
+}
+
 ];
 
-let currentCase = 0;
-let detective = "Detective";
-let collected = new Set();
-let answered = new Set();
-let score = 0;
-let caseResults = [];
+// ==========================================
+// SCREEN MANAGEMENT
+// ==========================================
 
-const $ = id => document.getElementById(id);
+function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
 
-const introScreen = $("introScreen");
-const gameScreen = $("gameScreen");
-const resultScreen = $("resultScreen");
-const endingScreen = $("endingScreen");
-
-function showScreen(screen) {
-  [introScreen, gameScreen, resultScreen, endingScreen]
-    .forEach(s => s.classList.add("hidden"));
-
-  screen.classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById(screenId).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function startGame() {
-  detective = $("detectiveName").value.trim() || "Detective";
+    currentLevel = 0;
+    mistakes = 0;
+    collectedEvidence = [];
+    decisions = [];
 
-  $("detectiveDisplay").textContent =
-    "INVESTIGATOR: " + detective.toUpperCase();
-
-  currentCase = 0;
-  score = 0;
-  caseResults = [];
-
-  showScreen(gameScreen);
-  renderCase();
+    document.getElementById("levelDisplay").textContent = "PROLOGUE";
+    showScreen("hotelScreen");
 }
 
-function renderCase() {
-  const c = cases[currentCase];
+function enterHotel() {
+    showLevel();
+}
 
-  collected = new Set();
-  answered = new Set();
+function leaveHotel() {
+    document.getElementById("hotelStory").textContent =
+        `You decide not to enter.
 
-  $("caseTitle").textContent = c.title;
-  $("caseSubtitle").textContent = c.subtitle;
-  $("caseNumber").textContent =
-    String(currentCase + 1).padStart(2, "0");
+        You start your car and drive away.
 
-  $("victimTitle").textContent = c.victim;
-  $("caseStory").textContent = c.story;
-  $("caseLocation").textContent = c.location;
+        Five minutes later, your phone rings.
 
-  $("evidenceGrid").innerHTML = "";
+        There is no number on the screen.
 
-  c.clues.forEach((clue, i) => {
-    const card = document.createElement("article");
-    card.className = "evidence-card";
+        You answer.
 
-    card.innerHTML = `
-      <div class="card-icon">${clue[0]}</div>
-      <h3>${clue[1]}</h3>
-      <p>${clue[2]}</p>
-      <span class="card-action">CLICK TO COLLECT +10</span>
+        A voice whispers:
+
+        "You can leave the hotel, Detective.
+
+        But you cannot leave the investigation."
+
+        A new message arrives.
+
+        ROOM 404 IS WAITING FOR YOU.`;
+
+    const buttons = document.querySelector(".decision-buttons");
+
+    buttons.innerHTML = `
+        <button class="main-button" onclick="enterHotel()">
+            RETURN TO THE HOTEL
+        </button>
+        <button class="secondary-button" onclick="leaveHotelAgain()">
+            REFUSE AGAIN
+        </button>
+    `;
+}
+
+function leaveHotelAgain() {
+    document.getElementById("hotelStory").textContent =
+        `You refuse again.
+
+        Your phone starts ringing.
+
+        The caller ID displays your own name.
+
+        You look at the passenger seat.
+
+        The envelope is back.
+
+        This time, there is a photograph inside.
+
+        It shows you standing in front of Room 404.
+
+        The date on the photograph is tomorrow.
+
+        There is nowhere else to go.`;
+
+    document.querySelector(".decision-buttons").innerHTML = `
+        <button class="main-button" onclick="enterHotel()">
+            ENTER THE HOTEL
+        </button>
+    `;
+}
+
+// ==========================================
+// LOAD A LEVEL
+// ==========================================
+
+function showLevel() {
+
+    const level = levels[currentLevel];
+
+    collectedEvidence = [];
+    mistakes = 0;
+
+    document.getElementById("levelDisplay").textContent =
+        "LEVEL " + (currentLevel + 1) + " / 5";
+
+    document.getElementById("caseNumber").textContent =
+        "CASE 0" + (currentLevel + 1);
+
+    document.getElementById("caseTitle").textContent =
+        level.title;
+
+    document.getElementById("caseLocation").textContent =
+        level.location;
+
+    document.getElementById("caseImage").src =
+        level.image;
+
+    document.getElementById("caseStory").textContent =
+        level.story;
+
+    document.getElementById("decisionText").textContent =
+        level.decision;
+
+    document.getElementById("notebookText").textContent =
+        "You have not collected any evidence yet. Examine the crime scene carefully.";
+
+    document.getElementById("evidenceCount").textContent = "0";
+
+    document.getElementById("accusationMessage").textContent = "";
+
+    loadDecisions(level);
+    loadSuspects(level);
+    loadEvidence(level);
+    loadAccusations(level);
+
+    showScreen("caseScreen");
+}
+
+// ==========================================
+// PLAYER DECISIONS
+// ==========================================
+
+function loadDecisions(level) {
+
+    const container = document.getElementById("decisionButtons");
+
+    container.innerHTML = "";
+
+    level.choices.forEach((choice, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "secondary-button";
+        button.textContent = choice;
+
+        button.onclick = () => {
+            decisions.push(choice);
+
+            document.getElementById("decisionText").textContent =
+                "You chose: " + choice +
+                " Your decision has been recorded in the detective's notebook.";
+
+            container.innerHTML = `
+                <p class="card-tag">DECISION RECORDED</p>
+                <button class="main-button" onclick="continueInvestigation()">
+                    CONTINUE INVESTIGATION
+                </button>
+            `;
+
+            document.getElementById("notebookText").textContent =
+                "Your decision: " + choice;
+        };
+
+        container.appendChild(button);
+    });
+}
+
+function continueInvestigation() {
+    document.querySelector(".section-heading").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// ==========================================
+// LOAD SUSPECTS
+// ==========================================
+
+function loadSuspects(level) {
+
+    const container = document.getElementById("suspectsContainer");
+
+    container.innerHTML = "";
+
+    level.suspects.forEach((suspect, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "suspect-card";
+
+        card.innerHTML = `
+            <img src="${suspect.image}" alt="${suspect.name}">
+            <div class="card-info">
+                <h3>${suspect.name}</h3>
+                <p>${suspect.age}</p>
+                <span class="card-tag">${suspect.role}</span>
+                <p style="margin-top:12px">CLICK TO INTERROGATE →</p>
+            </div>
+        `;
+
+        card.onclick = () => openSuspect(suspect);
+
+        container.appendChild(card);
+    });
+}
+
+// ==========================================
+// SUSPECT INTERROGATION
+// ==========================================
+
+function openSuspect(suspect) {
+
+    document.getElementById("modalImage").src = suspect.image;
+    document.getElementById("modalName").textContent = suspect.name;
+    document.getElementById("modalAge").textContent = suspect.age;
+
+    document.getElementById("modalDescription").textContent =
+        suspect.description;
+
+    document.getElementById("modalSecret").textContent =
+        suspect.secret;
+
+    document.getElementById("suspectModal").style.display = "block";
+}
+
+function closeSuspect() {
+    document.getElementById("suspectModal").style.display = "none";
+}
+
+// ==========================================
+// LOAD EVIDENCE
+// ==========================================
+
+function loadEvidence(level) {
+
+    const container = document.getElementById("evidenceContainer");
+
+    container.innerHTML = "";
+
+    level.evidence.forEach((item, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "evidence-card";
+
+        card.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="card-info">
+                <h3>${item.name}</h3>
+                <p>${item.description.substring(0, 85)}...</p>
+                <span class="card-tag" id="evidenceTag${index}">
+                    EXAMINE EVIDENCE →
+                </span>
+            </div>
+        `;
+
+        card.onclick = () => collectClue(index, item, card);
+
+        container.appendChild(card);
+    });
+}
+
+function collectClue(index, item, card) {
+
+    if (collectedEvidence.includes(index)) {
+        document.getElementById("notebookText").textContent =
+            "You have already examined this evidence: " +
+            item.name + ". " + item.description;
+        return;
+    }
+
+    collectedEvidence.push(index);
+
+    card.style.borderColor = "#b52c37";
+
+    document.getElementById("evidenceTag" + index).textContent =
+        "✓ EVIDENCE COLLECTED";
+
+    document.getElementById("evidenceCount").textContent =
+        collectedEvidence.length;
+
+    document.getElementById("notebookText").textContent =
+        "NEW DISCOVERY: " + item.name + "\n\n" +
+        item.description;
+
+    document.getElementById("notebookText").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// ==========================================
+// ACCUSATION SYSTEM
+// ==========================================
+
+function loadAccusations(level) {
+
+    const container = document.getElementById("accusationButtons");
+
+    container.innerHTML = "";
+
+    level.suspects.forEach(suspect => {
+
+        const button = document.createElement("button");
+
+        button.textContent = "ACCUSE: " + suspect.name;
+
+        button.onclick = () => accuse(suspect.name);
+
+        container.appendChild(button);
+    });
+}
+
+function accuse(name) {
+
+    const level = levels[currentLevel];
+
+    const message = document.getElementById("accusationMessage");
+
+    if (collectedEvidence.length < 2) {
+
+        message.textContent =
+            "INSUFFICIENT EVIDENCE. Examine at least two clues before making an accusation.";
+
+        return;
+    }
+
+    if (name === level.correct) {
+
+        message.textContent =
+            "CORRECT! YOU HAVE SOLVED THE CASE.";
+
+        setTimeout(() => {
+            nextLevel();
+        }, 1800);
+
+    } else {
+
+        mistakes++;
+
+        message.textContent =
+            "INCORRECT ACCUSATION. Something does not add up. " +
+            "You have made " + mistakes + " wrong accusation(s). " +
+            "Reconsider the evidence.";
+
+    }
+}
+
+// ==========================================
+// NEXT LEVEL
+// ==========================================
+
+function nextLevel() {
+
+    const level = levels[currentLevel];
+
+    if (currentLevel === levels.length - 1) {
+        showEnding(level);
+        return;
+    }
+
+    document.getElementById("caseStory").textContent =
+        level.reveal;
+
+    document.getElementById("caseTitle").textContent =
+        "CASE SOLVED";
+
+    document.getElementById("caseLocation").textContent =
+        "NEW INFORMATION DISCOVERED";
+
+    document.getElementById("caseImage").src =
+        level.image;
+
+    document.getElementById("decisionPanel");
+
+    document.getElementById("decisionText").textContent =
+        "You have solved this crime. A new case is waiting.";
+
+    document.getElementById("decisionButtons").innerHTML = `
+        <button class="main-button" onclick="unlockNextLevel()">
+            OPEN NEXT CASE →
+        </button>
     `;
 
-    card.addEventListener("click", () => collectClue(i, card));
-    $("evidenceGrid").appendChild(card);
-  });
+    document.getElementById("suspectsContainer").innerHTML = "";
+    document.getElementById("evidenceContainer").innerHTML = "";
+    document.getElementById("accusationButtons").innerHTML = "";
 
-  $("suspectGrid").innerHTML = "";
+    document.querySelectorAll(".section-heading").forEach(el => {
+        el.style.display = "none";
+    });
 
-  c.suspects.forEach((s, i) => {
-    const card = document.createElement("button");
+    document.querySelectorAll(".section-description").forEach(el => {
+        el.style.display = "none";
+    });
 
-    card.className = "suspect-card";
-    card.type = "button";
+    document.querySelector(".interrogation-panel").style.display = "none";
+    document.querySelector(".accusation-panel").style.display = "none";
 
-    card.innerHTML = `
-      <div class="suspect-role">${s[1]}</div>
-      <h3>${s[0]}</h3>
-      <p>${s[2]}</p>
-      <span class="card-action">INTERROGATE →</span>
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function unlockNextLevel() {
+
+    document.querySelectorAll(".section-heading").forEach(el => {
+        el.style.display = "flex";
+    });
+
+    document.querySelectorAll(".section-description").forEach(el => {
+        el.style.display = "block";
+    });
+
+    document.querySelector(".interrogation-panel").style.display = "block";
+    document.querySelector(".accusation-panel").style.display = "block";
+
+    currentLevel++;
+
+    showLevel();
+}
+
+// ==========================================
+// FINAL ENDING
+// ==========================================
+
+function showEnding(level) {
+
+    document.getElementById("levelDisplay").textContent =
+        "INVESTIGATION COMPLETE";
+
+    document.getElementById("endingTitle").textContent =
+        "THE FIVE IDENTITIES";
+
+    document.getElementById("endingStory").textContent =
+        level.reveal;
+
+    showScreen("endingScreen");
+}
+
+// ==========================================
+// RESTART
+// ==========================================
+
+function restartGame() {
+
+    currentLevel = 0;
+    collectedEvidence = [];
+    decisions = [];
+    mistakes = 0;
+
+    document.querySelectorAll(".section-heading").forEach(el => {
+        el.style.display = "flex";
+    });
+
+    document.querySelectorAll(".section-description").forEach(el => {
+        el.style.display = "block";
+    });
+
+    document.querySelector(".interrogation-panel").style.display = "block";
+    document.querySelector(".accusation-panel").style.display = "block";
+
+    document.querySelector(".decision-buttons").innerHTML = "";
+
+    document.getElementById("hotelStory").textContent =
+        `Rain falls heavily outside. Your car stops in front
+        of an abandoned hotel.
+
+        A strange envelope is waiting on the passenger seat.
+
+        Inside it, there is a photograph of a woman,
+        a hotel key, and a handwritten message:
+
+        "Detective, if you want the truth, come to Room 404."`;
+
+    document.querySelector("#hotelScreen .decision-buttons").innerHTML = `
+        <button class="main-button" onclick="enterHotel()">
+            ENTER THE HOTEL
+        </button>
+        <button class="secondary-button" onclick="leaveHotel()">
+            LEAVE THIS PLACE
+        </button>
     `;
 
-    card.addEventListener("click", () => selectSuspect(i, card));
-    $("suspectGrid").appendChild(card);
-  });
+    document.getElementById("suspectModal").style.display = "none";
 
-  $("accuseSelect").innerHTML =
-    '<option value="">Choose the culprit...</option>';
+    showScreen("introScreen");
 
-  c.suspects.forEach((s, i) => {
-    $("accuseSelect").add(new Option(s[0], String(i)));
-  });
-
-  $("interviewTitle").textContent = "Select a suspect";
-  $("interviewText").textContent =
-    "Choose a person of interest above to begin questioning.";
-
-  $("questionArea").innerHTML = "";
-  $("answerArea").classList.add("hidden");
-  $("feedbackArea").classList.add("hidden");
-
-  updateProgress();
+    document.getElementById("levelDisplay").textContent = "PROLOGUE";
 }
 
-function collectClue(i, card) {
-  if (collected.has(i)) return;
+// ==========================================
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+// ==========================================
 
-  collected.add(i);
-  score += 10;
+window.onclick = function(event) {
 
-  card.classList.add("collected");
-  card.querySelector(".card-action").textContent =
-    "✓ EVIDENCE COLLECTED";
+    const modal = document.getElementById("suspectModal");
 
-  updateProgress();
-}
-
-function selectSuspect(i, card) {
-  document.querySelectorAll(".suspect-card")
-    .forEach(x => x.classList.remove("selected"));
-
-  card.classList.add("selected");
-
-  const s = cases[currentCase].suspects[i];
-
-  $("interviewTitle").textContent = s[0];
-  $("interviewText").textContent = s[2];
-
-  $("answerArea").classList.add("hidden");
-  $("questionArea").innerHTML = "";
-
-  for (let q = 0; q < 3; q++) {
-    const key = `${currentCase}-${i}-${q}`;
-
-    const btn = document.createElement("button");
-    btn.className = "question-button";
-
-    btn.textContent = [
-      "Ask about their alibi",
-      "Present a piece of evidence",
-      "Press them about the contradiction"
-    ][q];
-
-    btn.disabled = answered.has(key);
-
-    if (btn.disabled) btn.textContent += " ✓";
-
-    btn.addEventListener("click", () => askQuestion(i, q, btn));
-
-    $("questionArea").appendChild(btn);
-  }
-}
-
-function askQuestion(i, q, btn) {
-  const key = `${currentCase}-${i}-${q}`;
-
-  if (answered.has(key)) return;
-
-  answered.add(key);
-  score += 5;
-
-  const s = cases[currentCase].suspects[i];
-
-  $("answerArea").textContent =
-    s[3 + q] || "The suspect refuses to answer.";
-
-  $("answerArea").classList.remove("hidden");
-
-  btn.disabled = true;
-  btn.textContent += " ✓";
-
-  const allThreeAnswered = [0, 1, 2].every(n =>
-    answered.has(`${currentCase}-${i}-${n}`)
-  );
-
-  if (allThreeAnswered) {
-    document.querySelectorAll(".suspect-card")[i]
-      .classList.add("questioned");
-  }
-
-  updateProgress();
-}
-
-function updateProgress() {
-  const allQuestions = cases[currentCase].suspects.length * 3;
-  const total = collected.size + answered.size;
-  const max = 3 + allQuestions;
-
-  const pct = Math.round(total / max * 100);
-
-  $("progressText").textContent = pct + "%";
-  $("progressBar").style.width = pct + "%";
-
-  $("caseDots").innerHTML = cases.map((_, i) =>
-    `<span class="case-dot ${i <= currentCase ? "done" : ""}"></span>`
-  ).join("");
-
-  const ready =
-    collected.size === 3 &&
-    answered.size === allQuestions;
-
-  $("accuseButton").disabled = !ready;
-
-  $("accusationHint").textContent = ready
-    ? "All evidence reviewed. Make your final accusation."
-    : "Collect all 3 clues and ask all 3 questions to every suspect.";
-}
-
-function accuse() {
-  const choice = $("accuseSelect").value;
-
-  if (choice === "") return;
-
-  const c = cases[currentCase];
-  const correct = Number(choice) === c.killer;
-
-  if (correct) {
-    score += 30;
-    caseResults.push(true);
-  } else {
-    caseResults.push(false);
-  }
-
-  $("resultIcon").textContent = correct ? "✓" : "×";
-
-  $("resultIcon").className =
-    "result-icon" + (correct ? "" : " danger");
-
-  $("resultTitle").textContent =
-    correct ? "CASE SOLVED" : "WRONG ACCUSATION";
-
-  $("resultText").textContent = correct
-    ? `Excellent work, ${detective}. You identified the person responsible.`
-    : `Your accusation does not match the evidence. The real culprit was ${c.suspects[c.killer][0]}.`;
-
-  $("resultDetail").innerHTML = `
-    <div class="panel-kicker">DETECTIVE'S FINDINGS</div>
-    <h2>${c.suspects[c.killer][0]}</h2>
-    <p>${c.reveal}</p>
-  `;
-
-  $("nextButton").textContent =
-    currentCase === 4
-      ? "OPEN THE FINAL REPORT →"
-      : "CONTINUE TO NEXT CASE →";
-
-  showScreen(resultScreen);
-}
-
-function nextCase() {
-  if (currentCase < 4) {
-    currentCase++;
-    showScreen(gameScreen);
-    renderCase();
-  } else {
-    showEnding();
-  }
-}
-
-function showEnding() {
-  $("endingText").textContent =
-    `${detective}, you completed all five investigations. The evidence has finally been connected.`;
-
-  $("finalScore").textContent =
-    `FINAL SCORE: ${score} POINTS  •  ${caseResults.filter(Boolean).length}/5 CORRECT ACCUSATIONS`;
-
-  showScreen(endingScreen);
-}
-
-function restart() {
-  showScreen(introScreen);
-  $("detectiveName").value = detective;
-}
-
-$("startButton").addEventListener("click", startGame);
-$("accuseButton").addEventListener("click", accuse);
-$("nextButton").addEventListener("click", nextCase);
-$("restartButton").addEventListener("click", restart);
-
-$("detectiveName").addEventListener("keydown", e => {
-  if (e.key === "Enter") startGame();
-});
+    if (event.target === modal) {
+        closeSuspect();
+    }
+};
