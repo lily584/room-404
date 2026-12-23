@@ -2,150 +2,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b10">
-  <title>ROOM 404 | The Five Crimes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOM 404 - The Five Identities</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-name">ROOM <b>404</b></span>
-      <span class="brand-subtitle">CONFIDENTIAL DETECTIVE DIVISION</span>
-    </a>
-    <div class="topbar-right"><span class="status-dot"></span> CLASSIFIED CASE FILES</div>
-  </header>
+<div class="game-container">
 
-  <main class="app-shell">
-    <section id="introScreen" class="screen intro-screen">
-      <div class="eyebrow"><span></span> A FIVE-PART MURDER MYSTERY <span></span></div>
-      <h1>THE FIVE<br><em>CRIMES</em></h1>
-      <p class="intro-copy">Five victims. Five investigations. One detective hiding the darkest secret of all.</p>
+    <header class="top-bar">
+        <div class="logo">ROOM <span>404</span></div>
+        <div class="level-display" id="levelDisplay">PROLOGUE</div>
+        <div class="case-status">CLASSIFIED FILE</div>
+    </header>
 
-      <div class="intro-card">
-        <label for="detectiveName">DETECTIVE NAME</label>
-        <input id="detectiveName" type="text" maxlength="24" placeholder="Enter your name" value="Detective">
-        <button id="startButton" class="button button-gold">START INVESTIGATION <span>→</span></button>
-      </div>
+    <main id="game">
 
-      <div class="intro-bottom">
-        <span>CASE SERIES 01—05</span>
-        <span>EVERY CRIME HAS A SECRET</span>
-      </div>
-    </section>
+        <!-- INTRODUCTION -->
+        <section id="introScreen" class="screen active">
+            <div class="hero">
+                <div class="hero-content">
+                    <p class="small-heading">A DARK MYSTERY INVESTIGATION</p>
+                    <h1>THE FIVE<br><span>IDENTITIES</span></h1>
+                    <p class="hero-description">
+                        Five crimes. Five identities. One killer.
+                        Some secrets should never be discovered.
+                    </p>
+                    <button class="main-button" onclick="startGame()">
+                        START INVESTIGATION
+                    </button>
+                </div>
+            </div>
+            <p class="warning">WARNING: ENTERING ROOM 404 MAY CHANGE EVERYTHING.</p>
+        </section>
 
-    <section id="gameScreen" class="screen hidden">
-      <div class="case-heading">
-        <div>
-          <div class="eyebrow"><span></span> ACTIVE INVESTIGATION</div>
-          <h1 id="caseTitle">THE LOCKED ROOM</h1>
-          <p id="caseSubtitle" class="muted"></p>
-        </div>
-        <div class="case-counter">
-          <span>CASE</span>
-          <strong id="caseNumber">01</strong>
-          <small>/ 05</small>
-        </div>
-      </div>
+        <!-- HOTEL DECISION -->
+        <section id="hotelScreen" class="screen">
+            <div class="scene-image hotel-image"></div>
+            <div class="story-panel">
+                <p class="small-heading">23:47 PM • UNKNOWN LOCATION</p>
+                <h2>The Abandoned Hotel</h2>
+                <p id="hotelStory">
+                    Rain falls heavily outside. Your car stops in front
+                    of an abandoned hotel.
 
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span>INVESTIGATION PROGRESS</span>
-          <span id="progressText">0%</span>
-        </div>
-        <div class="progress-track">
-          <div id="progressBar" class="progress-fill"></div>
-        </div>
-        <div class="case-dots" id="caseDots"></div>
-      </div>
+                    A strange envelope is waiting on the passenger seat.
 
-      <div class="story-panel">
-        <div class="panel-kicker">THE INCIDENT</div>
-        <h2 id="victimTitle"></h2>
-        <p id="caseStory"></p>
-        <div class="location-line">
-          <span>LOCATION</span>
-          <strong id="caseLocation"></strong>
-        </div>
-      </div>
+                    Inside it, there is a photograph of a woman,
+                    a hotel key, and a handwritten message:
 
-      <div class="section-heading">
-        <div><span class="section-number">01</span><h2>CRIME SCENE EVIDENCE</h2></div>
-        <p>Inspect all three clues to uncover the truth.</p>
-      </div>
-      <div id="evidenceGrid" class="evidence-grid"></div>
+                    "Detective, if you want the truth, come to Room 404."
+                </p>
+                <h3>What will you do?</h3>
+                <div class="decision-buttons">
+                    <button class="main-button" onclick="enterHotel()">
+                        ENTER THE HOTEL
+                    </button>
+                    <button class="secondary-button" onclick="leaveHotel()">
+                        LEAVE THIS PLACE
+                    </button>
+                </div>
+            </div>
+        </section>
 
-      <div class="section-heading">
-        <div><span class="section-number">02</span><h2>PERSONS OF INTEREST</h2></div>
-        <p>Question every suspect. Listen carefully.</p>
-      </div>
-      <div id="suspectGrid" class="suspect-grid"></div>
+        <!-- MAIN CASE SCREEN -->
+        <section id="caseScreen" class="screen">
 
-      <section class="interview-panel">
-        <div class="interview-top">
-          <div>
-            <div class="panel-kicker">INTERROGATION ROOM</div>
-            <h2 id="interviewTitle">Select a suspect</h2>
-          </div>
-          <span class="live-tag">● RECORDED</span>
-        </div>
-        <p id="interviewText" class="interview-text">Choose a person of interest above to begin questioning.</p>
-        <div id="questionArea" class="question-area"></div>
-        <div id="answerArea" class="answer-area hidden"></div>
-      </section>
+            <div class="case-banner">
+                <div>
+                    <p class="small-heading" id="caseNumber">CASE 01</p>
+                    <h1 id="caseTitle">THE SILENT ROOM</h1>
+                    <p id="caseLocation"></p>
+                </div>
+                <img id="caseImage" src="" alt="Crime scene">
+            </div>
 
-      <section class="accusation-panel">
-        <div class="section-heading compact">
-          <div><span class="section-number">03</span><h2>MAKE YOUR ACCUSATION</h2></div>
-          <p id="accusationHint">Collect every clue and question every suspect first.</p>
-        </div>
-        <div class="accusation-controls">
-          <select id="accuseSelect" aria-label="Choose the culprit">
-            <option value="">Choose the culprit...</option>
-          </select>
-          <button id="accuseButton" class="button button-red" disabled>SUBMIT ACCUSATION →</button>
-        </div>
-        <div id="feedbackArea" class="feedback-area hidden"></div>
-      </section>
+            <div class="story-panel">
+                <p class="small-heading">INVESTIGATION REPORT</p>
+                <p id="caseStory"></p>
+            </div>
 
-      <footer class="game-footer">
-        <span>ROOM 404 — EVERY CRIME HAS A SECRET.</span>
-        <span id="detectiveDisplay"></span>
-      </footer>
-    </section>
+            <div class="decision-panel">
+                <h2>Your next move</h2>
+                <p id="decisionText"></p>
+                <div id="decisionButtons" class="decision-buttons"></div>
+            </div>
 
-    <section id="resultScreen" class="screen result-screen hidden">
-      <div class="eyebrow"><span></span> CASE REPORT <span></span></div>
-      <div class="result-icon" id="resultIcon">✓</div>
-      <h1 id="resultTitle">CASE CLOSED</h1>
-      <p id="resultText"></p>
-      <div class="result-detail" id="resultDetail"></div>
-      <button id="nextButton" class="button button-gold">CONTINUE TO NEXT CASE →</button>
-    </section>
+            <div class="section-heading">
+                <span>01</span>
+                <h2>THE SUSPECTS</h2>
+            </div>
+            <p class="section-description">
+                Examine every suspect. Someone is hiding something.
+            </p>
+            <div id="suspectsContainer" class="suspects-grid"></div>
 
-    <section id="endingScreen" class="screen result-screen hidden">
-      <div class="eyebrow"><span></span> CLASSIFIED FINAL REPORT <span></span></div>
-      <div class="result-icon danger">!</div>
-      <h1>THE FINAL<br><em>REVELATION</em></h1>
-      <p id="endingText"></p>
-      <div class="final-file">
-        <div class="panel-kicker">ROOM 404 — THE TRUTH</div>
-        <h2>THE DETECTIVE WAS NEVER THE HERO.</h2>
-        <p>The five crimes were connected. The evidence was planted. The investigations were designed to hide one person: the detective who led them.</p>
-        <p class="final-quote">“You were never solving the mystery. You were erasing your own trail.”</p>
-      </div>
-      <div class="final-score" id="finalScore"></div>
-      <button id="restartButton" class="button button-gold">PLAY AGAIN ↻</button>
-    </section>
-  </main>
+            <div class="section-heading">
+                <span>02</span>
+                <h2>CRIME SCENE EVIDENCE</h2>
+            </div>
+            <p class="section-description">
+                Investigate the objects left behind.
+            </p>
+            <div id="evidenceContainer" class="evidence-grid"></div>
 
-  <script src="./script.js"></script>
+            <div class="interrogation-panel">
+                <p class="small-heading">DETECTIVE'S NOTEBOOK</p>
+                <h2>What have you discovered?</h2>
+                <p id="notebookText">
+                    Your investigation has just begun.
+                </p>
+                <div class="evidence-count">
+                    EVIDENCE COLLECTED:
+                    <span id="evidenceCount">0</span>
+                </div>
+            </div>
+
+            <div class="accusation-panel">
+                <p class="small-heading">FINAL DECISION</p>
+                <h2>Who committed this crime?</h2>
+                <p>Choose the person you believe is responsible.</p>
+                <div id="accusationButtons" class="accusation-buttons"></div>
+                <p id="accusationMessage"></p>
+            </div>
+
+        </section>
+
+        <!-- ENDING -->
+        <section id="endingScreen" class="screen">
+            <div class="ending-image"></div>
+            <div class="story-panel">
+                <p class="small-heading">THE TRUTH IS REVEALED</p>
+                <h1 id="endingTitle">THE FINAL IDENTITY</h1>
+                <p id="endingStory"></p>
+                <button class="main-button" onclick="restartGame()">
+                    PLAY AGAIN
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ROOM 404 © THE FIVE IDENTITIES</p>
+        <p>TRUST NO ONE. QUESTION EVERYTHING.</p>
+    </footer>
+
+</div>
+
+<!-- SUSPECT DETAILS POPUP -->
+<div id="suspectModal" class="modal">
+    <div class="modal-content">
+        <button class="close-button" onclick="closeSuspect()">×</button>
+        <img id="modalImage" src="" alt="Suspect">
+        <p class="small-heading">CONFIDENTIAL SUSPECT FILE</p>
+        <h2 id="modalName"></h2>
+        <p id="modalAge"></p>
+        <p id="modalDescription"></p>
+        <p id="modalSecret" class="secret-text"></p>
+        <button class="main-button" onclick="closeSuspect()">CLOSE FILE</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
