@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,119 +5,131 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROOM 404 | The Hotel Never Forgets</title>
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-  <div class="background-overlay"></div>
+
+  <div class="noise"></div>
 
   <header class="topbar">
-    <div class="logo">ROOM <span>404</span></div>
-    <div class="top-right">
-      <span id="chapterLabel">PROLOGUE</span>
-      <button id="caseButton" class="small-button">CASE FILE</button>
-    </div>
+    <div class="brand">ROOM <span>404</span></div>
+    <div class="top-status" id="topStatus">THE GRAND BELL HOTEL</div>
+    <button class="small-button" id="soundButton" type="button">SOUND: OFF</button>
   </header>
 
-  <main id="game">
-
-    <!-- START SCREEN -->
+  <main>
     <section id="startScreen" class="screen start-screen">
-      <div class="start-content">
-        <p class="eyebrow">A CINEMATIC MYSTERY GAME</p>
+      <div class="hero-image"></div>
+      <div class="hero-content">
+        <p class="eyebrow">A CINEMATIC DETECTIVE EXPERIENCE</p>
         <h1>ROOM <span>404</span></h1>
-        <p class="subtitle">THE HOTEL NEVER FORGETS</p>
+        <p class="tagline">THE HOTEL NEVER FORGETS.</p>
+        <p class="intro">
+          Seven days ago, a guest disappeared. Tonight, someone has invited
+          you to discover what happened.
+        </p>
 
-        <div class="name-box">
-          <label for="playerName">ENTER YOUR DETECTIVE NAME</label>
-          <input id="playerName" type="text" value="Lily" maxlength="20">
-        </div>
+        <label for="playerName">DETECTIVE NAME</label>
+        <input id="playerName" type="text" maxlength="18" value="Lily">
 
-        <button id="startButton" class="main-button">
-          START INVESTIGATION
+        <button class="main-button" id="startButton" type="button">
+          BEGIN INVESTIGATION
         </button>
-
-        <p class="warning">Some secrets should never be discovered.</p>
+        <p class="tiny-note">HEADPHONES RECOMMENDED • PLAY IN FULL SCREEN</p>
       </div>
     </section>
 
-    <!-- STORY SCREEN -->
-    <section id="storyScreen" class="screen hidden">
-      <div class="scene-image-container">
-        <img id="sceneImage" src="" alt="Story scene">
-        <div class="image-gradient"></div>
-        <div class="scene-location" id="sceneLocation"></div>
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow" id="chapterLabel">CHAPTER 01</p>
+          <h2 id="sceneTitle">The Arrival</h2>
+        </div>
+        <div class="level-counter" id="levelCounter">LEVEL 1 / 8</div>
       </div>
 
-      <div class="story-content">
-        <div class="story-heading">
-          <div>
-            <p class="eyebrow" id="sceneChapter">CHAPTER 01</p>
-            <h2 id="sceneTitle">THE CHECK-IN</h2>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="game-layout">
+        <div class="story-panel">
+          <div class="scene-image-wrap">
+            <img id="sceneImage" src="" alt="Scene from the Grand Bell Hotel">
+            <div class="image-caption" id="imageCaption"></div>
           </div>
-          <span class="scene-counter" id="sceneCounter">01 / 08</span>
+          <div class="story-text" id="storyText"></div>
+          <div class="speaker-line" id="speakerLine"></div>
+          <div class="dialogue" id="dialogueText"></div>
+
+          <div id="typingArea" class="typing-area hidden">
+            <label for="playerReply">WHAT DO YOU SAY?</label>
+            <textarea id="playerReply" rows="3" placeholder="Type your response..."></textarea>
+            <button id="submitReply" class="main-button" type="button">SEND RESPONSE</button>
+            <p class="tiny-note" id="replyHint">Your response may affect what happens next.</p>
+          </div>
+
+          <div id="choices" class="choices"></div>
         </div>
 
-        <div class="dialogue-box">
-          <div class="speaker" id="speaker">NARRATOR</div>
-          <p id="storyText"></p>
-        </div>
+        <aside class="side-panel">
+          <div class="side-card detective-card">
+            <p class="eyebrow">INVESTIGATING</p>
+            <h3 id="detectiveName">Lily</h3>
+            <p>Independent Detective</p>
+          </div>
 
-        <div id="choices" class="choices"></div>
+          <div class="side-card">
+            <div class="side-title">
+              <h3>CASE FILE</h3>
+              <span id="evidenceCount">0/8</span>
+            </div>
+            <div id="evidenceList" class="evidence-list">
+              <p class="empty-evidence">No evidence collected yet.</p>
+            </div>
+          </div>
 
-        <div id="customDialogue" class="custom-dialogue hidden">
-          <label for="playerResponse">WHAT WILL YOU SAY?</label>
-          <textarea id="playerResponse" placeholder="Write your response here..." rows="3"></textarea>
-          <button id="sendResponse" class="main-button">SEND RESPONSE</button>
-        </div>
+          <div class="side-card">
+            <h3>INVESTIGATION NOTES</h3>
+            <p id="notesText">Someone disappeared from Room 404. Find out why.</p>
+          </div>
 
-        <div id="feedback" class="feedback hidden"></div>
-
-        <div class="bottom-actions">
-          <span id="evidenceCount">EVIDENCE: 0</span>
-          <button id="continueButton" class="continue-button hidden">CONTINUE →</button>
-        </div>
+          <button id="caseButton" class="secondary-button" type="button">VIEW FULL CASE FILE</button>
+          <button id="restartButton" class="text-button" type="button">RESTART GAME</button>
+        </aside>
       </div>
     </section>
 
-    <!-- CASE FILE -->
     <section id="caseScreen" class="screen hidden">
-      <div class="case-content">
-        <button id="closeCase" class="small-button">← BACK TO GAME</button>
+      <div class="case-page">
         <p class="eyebrow">CONFIDENTIAL DOCUMENT</p>
-        <h2>CASE FILE <span>#404</span></h2>
-        <div class="case-card">
-          <h3>DETECTIVE</h3>
-          <p id="caseName">Lily</p>
-        </div>
-        <div class="case-card">
-          <h3>MISSION</h3>
-          <p>Discover what happened to the missing guest in Room 404.</p>
-        </div>
-        <div class="case-card">
-          <h3>COLLECTED EVIDENCE</h3>
-          <div id="evidenceList">No evidence collected yet.</div>
-        </div>
-        <div class="case-card">
-          <h3>IMPORTANT INFORMATION</h3>
-          <p id="caseNotes">The investigation has just begun.</p>
-        </div>
+        <h2>INVESTIGATION FILE</h2>
+        <p class="case-subtitle">THE DISAPPEARANCE OF SARAH WILLIAMS</p>
+        <div id="fullEvidence" class="full-evidence"></div>
+        <button id="backToGame" class="main-button" type="button">RETURN TO INVESTIGATION</button>
       </div>
     </section>
 
-    <!-- END SCREEN -->
     <section id="endScreen" class="screen hidden">
-      <div class="end-content">
-        <p class="eyebrow">INVESTIGATION REPORT</p>
-        <h1>CASE <span>404</span></h1>
-        <h2 id="endingTitle"></h2>
+      <div class="ending-content">
+        <p class="eyebrow">INVESTIGATION COMPLETE</p>
+        <h1 id="endingTitle">THE TRUTH</h1>
+        <div id="endingImage" class="ending-image"></div>
         <p id="endingText"></p>
-        <button id="restartButton" class="main-button">PLAY AGAIN</button>
+        <div class="ending-stats" id="endingStats"></div>
+        <button id="playAgainButton" class="main-button" type="button">PLAY AGAIN</button>
       </div>
     </section>
-
   </main>
+
+  <footer>
+    <span>ROOM 404</span> — SOME SECRETS SHOULD NEVER BE DISCOVERED.
+  </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
+
+
