@@ -1,373 +1,214 @@
 
 const cases = [
   {
-    title: "THE LOCKED ROOM",
-    victim: "Alexander Blackwood",
-    location: "Blackwood Mansion, London",
-    image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200",
-    caption: "A mansion hiding a terrible secret.",
-    story: "Alexander Blackwood was found dead inside his locked study. The windows were closed, the door was locked, and nobody admitted entering the room. Three people were inside the mansion that night.",
-    evidence: [
-      "A broken glass beside the desk.",
-      "A wet footprint near the window.",
-      "A clock stopped at 11:40 PM."
+    title: "The Empty Room",
+    location: "Blackwood Hotel, Room 12",
+    story: "A famous businessman has disappeared. His hotel room was locked from the inside. There is no sign of a struggle, but someone left a strange message on the mirror.",
+    image: "CASE 01",
+    actions: [
+      { label: "Examine the mirror", clue: "The message reads: 'THE ANSWER IS IN ROOM 404.'", points: 10 },
+      { label: "Search the desk", clue: "You discover a hotel receipt signed by someone named Daniel.", points: 10 },
+      { label: "Question the receptionist", clue: "The receptionist says a mysterious woman visited the hotel.", points: 10 }
     ],
-    suspects: [
-      { name: "Daniel Hayes", role: "The Butler", detail: "He claims he was preparing dinner." },
-      { name: "Sophia Blackwood", role: "The Daughter", detail: "She says she was upstairs." },
-      { name: "Oliver Reed", role: "The Business Partner", detail: "He claims he left before midnight." }
-    ],
-    rounds: [
-      {
-        question: "Which clue should you investigate first?",
-        choices: ["The broken glass", "The wet footprint", "The stopped clock"],
-        correct: 1,
-        explanation: "The wet footprint suggests someone may have used the window or entered from outside."
-      },
-      {
-        question: "Who had a reason to lie about being near the study?",
-        choices: ["Daniel Hayes", "Sophia Blackwood", "Oliver Reed"],
-        correct: 0,
-        explanation: "Daniel's statement conflicts with the evidence. He knew the mansion's secret passages."
-      },
-      {
-        question: "Who killed Alexander?",
-        choices: ["Sophia Blackwood", "Daniel Hayes", "Oliver Reed"],
-        correct: 1,
-        explanation: "Daniel used a hidden passage to enter the study and staged the locked-room mystery."
-      }
-    ],
-    ending: "Daniel confessed. But before the police arrived, he whispered: 'This was not my idea. Someone gave me the instructions.'"
+    suspects: ["Daniel — the businessman's assistant", "Maya — a mysterious visitor", "The receptionist — the last person to see him"],
+    answer: 1,
+    explanation: "Maya was secretly meeting the businessman. She discovered his plan to disappear and helped him escape."
   },
   {
-    title: "THE LAST TRAIN",
-    victim: "Victor Laurent",
-    location: "The Midnight Express, Europe",
-    image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200",
-    caption: "A journey with no safe destination.",
-    story: "A wealthy businessman was discovered dead in a private train compartment. The train never stopped during the journey. Four passengers had access to the corridor.",
-    evidence: [
-      "A torn first-class ticket.",
-      "A passenger's missing suitcase.",
-      "A mysterious message: 'You know what happened.'"
+    title: "The Last Message",
+    location: "An abandoned apartment",
+    story: "A journalist was found missing after sending one final message to her brother: 'Don't trust him.' Her phone contains a deleted conversation.",
+    image: "CASE 02",
+    actions: [
+      { label: "Recover the deleted message", clue: "The deleted message mentions a meeting at midnight.", points: 10 },
+      { label: "Search the bedroom", clue: "A photograph shows the journalist with a man wearing a silver watch.", points: 10 },
+      { label: "Question her brother", clue: "Her brother says she was afraid of someone at work.", points: 10 }
     ],
-    suspects: [
-      { name: "Adrian Cole", role: "The Passenger", detail: "He says he slept throughout the journey." },
-      { name: "Mia Laurent", role: "The Victim's Wife", detail: "She claims they were arguing earlier." },
-      { name: "Thomas Bell", role: "The Conductor", detail: "He insists nobody entered the compartment." }
-    ],
-    rounds: [
-      {
-        question: "What is the most suspicious evidence?",
-        choices: ["The torn ticket", "The missing suitcase", "The mysterious message"],
-        correct: 2,
-        explanation: "The message proves the victim was involved in a secret conflict."
-      },
-      {
-        question: "Who is hiding information?",
-        choices: ["Adrian Cole", "Mia Laurent", "Thomas Bell"],
-        correct: 0,
-        explanation: "Adrian's story changes when questioned about the corridor."
-      },
-      {
-        question: "Who killed Victor?",
-        choices: ["Thomas Bell", "Adrian Cole", "Mia Laurent"],
-        correct: 1,
-        explanation: "Adrian confronted Victor over a secret business agreement."
-      }
-    ],
-    ending: "Adrian was arrested. In his pocket, investigators found a note with the same strange symbol from the first case."
+    suspects: ["Omar — her brother", "Victor — her editor", "Nadia — her colleague"],
+    answer: 1,
+    explanation: "Victor had been hiding information from the journalist. He arranged the meeting to recover documents she had discovered."
   },
   {
-    title: "THE SILENT WEDDING",
-    victim: "Leyla Demir",
-    location: "A luxury hotel, Istanbul",
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200",
-    caption: "A wedding that became a nightmare.",
-    story: "During a wedding celebration, Leyla Demir disappeared. Later, she was found dead in a private room. Guests say they heard an argument shortly before the discovery.",
-    evidence: [
-      "A wedding invitation with a handwritten note.",
-      "A broken necklace.",
-      "A photograph with one person scratched out."
+    title: "The Silent Mansion",
+    location: "Ravenswood Mansion",
+    story: "The owner of a mansion vanished during a family gathering. Every guest claims they heard nothing. A broken clock is the only unusual object in the room.",
+    image: "CASE 03",
+    actions: [
+      { label: "Inspect the broken clock", clue: "The clock stopped at 9:15. A tiny key is hidden behind it.", points: 10 },
+      { label: "Search the library", clue: "A secret passage is hidden behind a bookshelf.", points: 10 },
+      { label: "Question the gardener", clue: "The gardener saw someone enter the library carrying a suitcase.", points: 10 }
     ],
-    suspects: [
-      { name: "Emre Kaya", role: "The Groom", detail: "He says Leyla was happy that evening." },
-      { name: "Selin Arslan", role: "The Best Friend", detail: "She claims she never left the ballroom." },
-      { name: "Kerem Yilmaz", role: "The Photographer", detail: "He says he was taking pictures outside." }
-    ],
-    rounds: [
-      {
-        question: "Which clue connects the suspects?",
-        choices: ["The invitation", "The broken necklace", "The scratched photograph"],
-        correct: 2,
-        explanation: "The photograph shows someone who was connected to all three suspects."
-      },
-      {
-        question: "Who had the strongest reason to hide the past?",
-        choices: ["Emre Kaya", "Selin Arslan", "Kerem Yilmaz"],
-        correct: 0,
-        explanation: "Emre knew Leyla had discovered a secret from his past."
-      },
-      {
-        question: "Who killed Leyla?",
-        choices: ["Kerem Yilmaz", "Emre Kaya", "Selin Arslan"],
-        correct: 1,
-        explanation: "Emre confronted Leyla after she threatened to reveal his secret."
-      }
-    ],
-    ending: "Emre was arrested. He revealed that someone had been paying people to keep an old investigation buried."
+    suspects: ["Elena — the owner's daughter", "Marcus — the family lawyer", "Peter — the gardener"],
+    answer: 0,
+    explanation: "Elena used the secret passage to hide documents that would reveal the truth about the family inheritance."
   },
   {
-    title: "THE MISSING WITNESS",
-    victim: "Michael Carter",
-    location: "New York City",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
-    caption: "The witness knew too much.",
-    story: "Michael Carter was about to testify in a major investigation. Before he could speak, he was found dead. His files disappeared, and his apartment had been searched.",
-    evidence: [
-      "An empty folder marked ROOM 404.",
-      "A photograph of an old police station.",
-      "A recording containing the words: 'The detective knows.'"
+    title: "The Missing Witness",
+    location: "Central Police Archive",
+    story: "A key witness in an important investigation has disappeared. Their file has been removed from the police archive, and someone has accessed the security system.",
+    image: "CASE 04",
+    actions: [
+      { label: "Check the security logs", clue: "An employee accessed the archive using an expired password.", points: 10 },
+      { label: "Inspect the empty file shelf", clue: "A small note says: 'Meet me where it all began.'", points: 10 },
+      { label: "Question the security guard", clue: "The guard remembers seeing a police officer carrying a folder.", points: 10 }
     ],
-    suspects: [
-      { name: "James Porter", role: "The Former Officer", detail: "He says he retired years ago." },
-      { name: "Emma Carter", role: "The Sister", detail: "She says Michael trusted nobody." },
-      { name: "Ryan Brooks", role: "The Journalist", detail: "He was investigating the same case." }
-    ],
-    rounds: [
-      {
-        question: "What should you investigate?",
-        choices: ["The empty folder", "The old photograph", "The recording"],
-        correct: 0,
-        explanation: "ROOM 404 appears in several documents connected to the missing files."
-      },
-      {
-        question: "Who knows about the original investigation?",
-        choices: ["Emma Carter", "James Porter", "Ryan Brooks"],
-        correct: 1,
-        explanation: "James was involved in the old police investigation."
-      },
-      {
-        question: "Who arranged Michael's death?",
-        choices: ["Ryan Brooks", "Emma Carter", "James Porter"],
-        correct: 2,
-        explanation: "James admitted arranging the crime, but claimed he was following someone else's orders."
-      }
-    ],
-    ending: "James looked directly at you. 'You really don't remember, Detective? You were there seventeen years ago.'"
+    suspects: ["Officer James — archive investigator", "Rebecca — the witness's lawyer", "Sam — security guard"],
+    answer: 0,
+    explanation: "Officer James removed the file to protect the witness from a threat. He had been secretly arranging a safe relocation."
   },
   {
-    title: "ROOM 404",
-    victim: "The Truth",
-    location: "The Abandoned Police Archive",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200",
-    caption: "The final room. The final secret.",
-    story: "You arrive at an abandoned police archive. The door is marked ROOM 404. Inside, you discover files about every victim. But the final file contains your own photograph.",
-    evidence: [
-      "Your photograph inside the original case file.",
-      "A recording of your voice giving instructions.",
-      "A report dated seventeen years ago, signed by you."
+    title: "Room 404",
+    location: "The Old Grand Hotel",
+    story: "All four previous cases contain one mysterious reference: Room 404. You arrive at the abandoned hotel and discover that the room does not appear on any building plan. The final secret is waiting behind its door.",
+    image: "FINAL CASE",
+    actions: [
+      { label: "Examine the hotel register", clue: "A name appears in every case file: Adrian Black.", points: 10 },
+      { label: "Search the security office", clue: "A hidden recording reveals that the cases are connected.", points: 10 },
+      { label: "Open the secret door", clue: "Behind the door is a wall covered with photographs of every previous crime.", points: 10 }
     ],
-    suspects: [
-      { name: "Daniel Hayes", role: "Case One", detail: "He followed instructions." },
-      { name: "Adrian Cole", role: "Case Two", detail: "He was paid to stay silent." },
-      { name: "James Porter", role: "Case Four", detail: "He knew the truth about you." }
-    ],
-    rounds: [
-      {
-        question: "Who appears in every original case file?",
-        choices: ["The victims", "You, the detective", "The police chief"],
-        correct: 1,
-        explanation: "Your signature appears on documents from every case."
-      },
-      {
-        question: "What was hidden seventeen years ago?",
-        choices: ["A stolen diamond", "A falsified police report", "A missing witness"],
-        correct: 1,
-        explanation: "The original investigation was altered, and you were responsible."
-      },
-      {
-        question: "Who connected all five crimes?",
-        choices: ["James Porter", "The police chief", "You"],
-        correct: 2,
-        explanation: "You arranged the chain of crimes to hide your role in the original investigation."
-      }
-    ],
-    ending: "The truth finally comes back. You were never simply investigating five crimes. You had created the mystery to hide what happened seventeen years ago. Every suspect was a piece of your past. Every clue led back to you. The detective was the killer all along."
+    suspects: ["Adrian Black — the hotel's former owner", "Maya — the visitor from Case 1", "Victor — the editor from Case 2"],
+    answer: 0,
+    explanation: "Adrian Black was behind the chain of events. He had been manipulating people connected to the hotel and hiding evidence in Room 404."
   }
 ];
 
 let currentCase = 0;
-let currentRound = 0;
 let score = 0;
-let mistakes = 0;
-let detectiveName = "Detective";
+let evidence = [];
+let investigated = [];
+let detectiveName = "Lily";
+let selectedSuspect = null;
 
-function $(id) {
-  return document.getElementById(id);
+const $ = id => document.getElementById(id);
+
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+  $(screenId).classList.add("active");
 }
 
-function startGame() {
-  detectiveName = $("nameInput").value.trim() || "Detective";
+$("start-btn").addEventListener("click", () => {
+  detectiveName = $("player-name").value.trim() || "Lily";
   currentCase = 0;
-  currentRound = 0;
   score = 0;
-  mistakes = 0;
+  evidence = [];
+  investigated = [];
+  showScreen("game-screen");
+  renderCase();
+});
 
-  $("playerName").textContent = detectiveName;
-  $("introScreen").classList.add("hidden");
-  $("endingScreen").classList.add("hidden");
-  $("caseScreen").classList.remove("hidden");
+function renderCase() {
+  const data = cases[currentCase];
 
-  loadCase();
-}
+  $("case-number").textContent = `CASE ${String(currentCase + 1).padStart(2, "0")} / 05`;
+  $("case-title").textContent = data.title;
+  $("case-location").textContent = data.location;
+  $("story-text").textContent = data.story;
+  $("scene-image").innerHTML = `<div class="scene-overlay">${data.image}</div>`;
 
-function loadCase() {
-  const c = cases[currentCase];
-  currentRound = 0;
-
-  $("caseNumber").textContent = `CASE ${currentCase + 1}`;
-  $("caseTitle").textContent = c.title;
-  $("caseLocation").textContent = c.location;
-  $("caseCounter").textContent = `${currentCase + 1} / ${cases.length}`;
-  $("progressBar").style.width = `${(currentCase / cases.length) * 100}%`;
-
-  $("sceneImage").src = c.image;
-  $("sceneImage").alt = c.caption;
-  $("imageCaption").textContent = c.caption;
-
-  $("chapterLabel").textContent = `CHAPTER ${currentCase + 1}`;
-  $("sceneTitle").textContent = c.victim;
-  $("storyText").textContent = c.story;
-
-  $("evidenceList").innerHTML = c.evidence
-    .map(item => `<div class="evidence-card">🔎 ${item}</div>`)
-    .join("");
-
-  $("suspectList").innerHTML = c.suspects
-    .map((s, i) => `
-      <div class="suspect-card">
-        <strong>${i + 1}. ${s.name}</strong>
-        <span>${s.role}</span>
-        <p>${s.detail}</p>
-      </div>
-    `)
-    .join("");
-
-  $("feedback").textContent = "";
-  $("feedback").className = "feedback";
-  $("continueButton").classList.add("hidden");
-
-  loadRound();
-}
-
-function loadRound() {
-  const round = cases[currentCase].rounds[currentRound];
-
-  $("choiceTitle").textContent = round.question;
   $("choices").innerHTML = "";
+  $("evidence-list").innerHTML = "";
+  $("suspect-list").innerHTML = "";
+  $("decision-area").innerHTML = "";
+  $("next-btn").classList.add("hidden");
 
-  round.choices.forEach((choice, index) => {
+  data.actions.forEach((action, index) => {
     const button = document.createElement("button");
-    button.className = "choice-button";
-    button.textContent = choice;
-    button.addEventListener("click", () => chooseAnswer(index));
+    button.textContent = action.label;
+    button.disabled = investigated.includes(index);
+
+    button.addEventListener("click", () => {
+      investigated.push(index);
+      evidence.push(action.clue);
+      score += action.points;
+      renderCase();
+    });
+
     $("choices").appendChild(button);
   });
 
-  $("feedback").textContent = "";
-  $("feedback").className = "feedback";
-  $("continueButton").classList.add("hidden");
-}
-
-function chooseAnswer(index) {
-  const round = cases[currentCase].rounds[currentRound];
-  const buttons = $("choices").querySelectorAll("button");
-
-  buttons.forEach(button => button.disabled = true);
-
-  if (index === round.correct) {
-    score += 100;
-    $("feedback").textContent = "CORRECT! " + round.explanation;
-    $("feedback").className = "feedback correct";
-    buttons[index].classList.add("correct-choice");
+  if (evidence.length === 0) {
+    $("evidence-list").textContent = "No evidence collected yet.";
   } else {
-    mistakes++;
-    $("feedback").textContent =
-      "NOT QUITE. The correct answer was: " +
-      round.choices[round.correct] + ". " + round.explanation;
-    $("feedback").className = "feedback wrong";
-    buttons[index].classList.add("wrong-choice");
-    buttons[round.correct].classList.add("correct-choice");
+    evidence.forEach((clue, index) => {
+      const item = document.createElement("p");
+      item.textContent = `🔎 ${clue}`;
+      $("evidence-list").appendChild(item);
+    });
   }
 
-  $("continueButton").textContent =
-    currentRound < 2 ? "CONTINUE INVESTIGATION →" : "SOLVE THE CASE →";
+  data.suspects.forEach((suspect, index) => {
+    const button = document.createElement("button");
+    button.textContent = suspect;
+    button.classList.toggle("selected", selectedSuspect === index);
+    button.addEventListener("click", () => {
+      selectedSuspect = index;
+      renderCase();
+    });
+    $("suspect-list").appendChild(button);
+  });
 
-  $("continueButton").classList.remove("hidden");
-}
-
-function nextStep() {
-  if (currentRound < 2) {
-    currentRound++;
-    loadRound();
-  } else {
-    completeCase();
+  if (investigated.length === data.actions.length) {
+    const accuseButton = document.createElement("button");
+    accuseButton.textContent = "MAKE YOUR FINAL ACCUSATION";
+    accuseButton.addEventListener("click", makeAccusation);
+    $("decision-area").appendChild(accuseButton);
   }
 }
 
-function completeCase() {
-  const c = cases[currentCase];
+function makeAccusation() {
+  const data = cases[currentCase];
 
-  $("storyText").textContent = c.ending;
-  $("chapterLabel").textContent = "CASE CLOSED";
-  $("sceneTitle").textContent = "THE INVESTIGATION CONTINUES...";
-  $("choices").innerHTML = "";
-  $("choiceTitle").textContent = "The case has been solved.";
-  $("feedback").textContent = "";
-  $("continueButton").textContent =
-    currentCase < cases.length - 1 ? "OPEN NEXT CASE →" : "ENTER ROOM 404 →";
+  if (selectedSuspect === null) {
+    alert("Detective, choose a suspect before making your accusation!");
+    return;
+  }
 
-  $("continueButton").onclick = () => {
-    currentCase++;
+  const correct = selectedSuspect === data.answer;
 
-    if (currentCase < cases.length) {
-      $("continueButton").onclick = nextStep;
-      loadCase();
-    } else {
-      showFinalEnding();
-    }
-  };
+  if (correct) {
+    score += 50;
+    alert("CORRECT! " + data.explanation);
+  } else {
+    alert("INCORRECT! The real explanation: " + data.explanation);
+  }
 
-  $("continueButton").classList.remove("hidden");
+  $("decision-area").innerHTML = "";
+  $("next-btn").classList.remove("hidden");
+  $("next-btn").textContent =
+    currentCase === cases.length - 1 ? "FINISH THE GAME" : "NEXT CASE";
+  $("next-btn").onclick = nextCase;
 }
 
-function showFinalEnding() {
-  $("caseScreen").classList.add("hidden");
-  $("endingScreen").classList.remove("hidden");
+function nextCase() {
+  currentCase++;
+  evidence = [];
+  investigated = [];
+  selectedSuspect = null;
 
-  $("endingTitle").textContent = "THE DETECTIVE WAS THE KILLER";
-  $("endingStory").textContent =
-    `Detective ${detectiveName}, the truth is finally exposed. ` +
-    cases[4].ending;
-
-  $("finalStats").textContent =
-    `FINAL SCORE: ${score} | MISTAKES: ${mistakes} | CASES SOLVED: 5`;
-
-  $("progressBar").style.width = "100%";
+  if (currentCase < cases.length) {
+    renderCase();
+  } else {
+    showEnding();
+  }
 }
 
-function restartGame() {
+function showEnding() {
+  showScreen("ending-screen");
+  $("ending-title").textContent = "THE FILES ARE CLOSED";
+  $("ending-text").textContent =
+    `Detective ${detectiveName}, you completed all five investigations. Your discoveries have uncovered the mystery of Room 404.`;
+  $("final-score").innerHTML =
+    `<h2>FINAL SCORE: ${score}</h2><p>Cases completed: 5 / 5</p>`;
+}
+
+$("restart-btn").addEventListener("click", () => {
   currentCase = 0;
-  currentRound = 0;
   score = 0;
-  mistakes = 0;
+  evidence = [];
+  investigated = [];
+  selectedSuspect = null;
+  showScreen("intro-screen");
+});
 
-  $("endingScreen").classList.add("hidden");
-  $("caseScreen").classList.add("hidden");
-  $("introScreen").classList.remove("hidden");
-
-  $("continueButton").onclick = nextStep;
-}
-
-   
