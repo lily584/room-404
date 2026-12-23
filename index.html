@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROOM 404 | The Hotel Never Forgets</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="background-overlay"></div>
+
+  <header class="topbar">
+    <div class="logo">ROOM <span>404</span></div>
+    <div class="top-right">
+      <span id="chapterLabel">PROLOGUE</span>
+      <button id="caseButton" class="small-button">CASE FILE</button>
+    </div>
+  </header>
+
+  <main id="game">
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen start-screen">
+      <div class="start-content">
+        <p class="eyebrow">A CINEMATIC MYSTERY GAME</p>
+        <h1>ROOM <span>404</span></h1>
+        <p class="subtitle">THE HOTEL NEVER FORGETS</p>
+
+        <div class="name-box">
+          <label for="playerName">ENTER YOUR DETECTIVE NAME</label>
+          <input id="playerName" type="text" value="Lily" maxlength="20">
+        </div>
+
+        <button id="startButton" class="main-button">
+          START INVESTIGATION
+        </button>
+
+        <p class="warning">Some secrets should never be discovered.</p>
+      </div>
+    </section>
+
+    <!-- STORY SCREEN -->
+    <section id="storyScreen" class="screen hidden">
+      <div class="scene-image-container">
+        <img id="sceneImage" src="" alt="Story scene">
+        <div class="image-gradient"></div>
+        <div class="scene-location" id="sceneLocation"></div>
+      </div>
+
+      <div class="story-content">
+        <div class="story-heading">
+          <div>
+            <p class="eyebrow" id="sceneChapter">CHAPTER 01</p>
+            <h2 id="sceneTitle">THE CHECK-IN</h2>
+          </div>
+          <span class="scene-counter" id="sceneCounter">01 / 08</span>
+        </div>
+
+        <div class="dialogue-box">
+          <div class="speaker" id="speaker">NARRATOR</div>
+          <p id="storyText"></p>
+        </div>
+
+        <div id="choices" class="choices"></div>
+
+        <div id="customDialogue" class="custom-dialogue hidden">
+          <label for="playerResponse">WHAT WILL YOU SAY?</label>
+          <textarea id="playerResponse" placeholder="Write your response here..." rows="3"></textarea>
+          <button id="sendResponse" class="main-button">SEND RESPONSE</button>
+        </div>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <div class="bottom-actions">
+          <span id="evidenceCount">EVIDENCE: 0</span>
+          <button id="continueButton" class="continue-button hidden">CONTINUE →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE FILE -->
+    <section id="caseScreen" class="screen hidden">
+      <div class="case-content">
+        <button id="closeCase" class="small-button">← BACK TO GAME</button>
+        <p class="eyebrow">CONFIDENTIAL DOCUMENT</p>
+        <h2>CASE FILE <span>#404</span></h2>
+        <div class="case-card">
+          <h3>DETECTIVE</h3>
+          <p id="caseName">Lily</p>
+        </div>
+        <div class="case-card">
+          <h3>MISSION</h3>
+          <p>Discover what happened to the missing guest in Room 404.</p>
+        </div>
+        <div class="case-card">
+          <h3>COLLECTED EVIDENCE</h3>
+          <div id="evidenceList">No evidence collected yet.</div>
+        </div>
+        <div class="case-card">
+          <h3>IMPORTANT INFORMATION</h3>
+          <p id="caseNotes">The investigation has just begun.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="screen hidden">
+      <div class="end-content">
+        <p class="eyebrow">INVESTIGATION REPORT</p>
+        <h1>CASE <span>404</span></h1>
+        <h2 id="endingTitle"></h2>
+        <p id="endingText"></p>
+        <button id="restartButton" class="main-button">PLAY AGAIN</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
