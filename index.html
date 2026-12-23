@@ -4,80 +4,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROOM 404 — The Forgotten Files</title>
+  <title>ROOM 404 — The Check-In</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="game-container">
-    <header class="top-bar">
+  <div class="game">
+    <header class="header">
       <div class="logo">ROOM <span>404</span></div>
-      <div class="case-status">CONFIDENTIAL INVESTIGATION</div>
+      <div class="header-label">A MYSTERY EXPERIENCE</div>
     </header>
 
-    <main>
-      <section id="intro-screen" class="screen active">
-        <p class="eyebrow">FIVE CASES. ONE DARK SECRET.</p>
-        <h1>THE FORGOTTEN<br><span>FILES</span></h1>
-        <p class="intro-text">
-          Five mysterious crimes. Hidden evidence. Unreliable witnesses.
-          Every decision changes your investigation.
-        </p>
-        <label for="player-name">DETECTIVE NAME</label>
-        <input id="player-name" type="text" value="Lily" maxlength="20">
-        <button id="start-btn">BEGIN INVESTIGATION</button>
+    <main id="game-screen">
+      <section class="cinematic" id="cinematic">
+        <div class="cinematic-image" id="scene-image"></div>
+        <div class="image-overlay"></div>
+        <div class="scene-content">
+          <p class="chapter" id="chapter">CHAPTER ONE</p>
+          <h1 id="scene-title">THE CHECK-IN</h1>
+          <p id="scene-description"></p>
+        </div>
       </section>
 
-      <section id="game-screen" class="screen">
-        <div class="case-heading">
-          <p id="case-number">CASE 01 / 05</p>
-          <h2 id="case-title">The Empty Room</h2>
-          <p id="case-location"></p>
-        </div>
-
-        <div class="scene-image" id="scene-image">
-          <div class="scene-overlay">CRIME SCENE</div>
-        </div>
-
-        <div class="story-box">
-          <p id="story-text"></p>
-        </div>
-
-        <div class="investigation-panel">
-          <h3>INVESTIGATION ACTIONS</h3>
-          <div id="choices" class="choices"></div>
-        </div>
-
-        <div class="evidence-panel">
-          <h3>COLLECTED EVIDENCE</h3>
-          <div id="evidence-list">No evidence collected yet.</div>
-        </div>
-
-        <div class="suspect-panel">
-          <h3>SUSPECTS</h3>
-          <div id="suspect-list"></div>
-        </div>
-
-        <div id="decision-area"></div>
-        <button id="next-btn" class="hidden">CONTINUE</button>
+      <section class="story-panel">
+        <div class="story-heading">THE STORY</div>
+        <div id="story-text"></div>
+        <div id="dialogue"></div>
       </section>
 
-      <section id="ending-screen" class="screen">
-        <p class="eyebrow">INVESTIGATION COMPLETE</p>
-        <h1 id="ending-title">CASE CLOSED</h1>
-        <p id="ending-text"></p>
-        <div id="final-score"></div>
-        <button id="restart-btn">PLAY AGAIN</button>
+      <section class="choices-panel">
+        <p class="section-label">WHAT WILL YOU DO?</p>
+        <div id="choices"></div>
       </section>
+
+      <section class="evidence-panel">
+        <h2>YOUR CASE FILE</h2>
+        <div id="evidence">No evidence collected yet.</div>
+      </section>
+
+      <div class="bottom-bar">
+        <span>GRAND BELL HOTEL</span>
+        <span id="clock">11:47 PM</span>
+      </div>
     </main>
-
-    <footer>
-      <span>ROOM 404</span>
-      <span>EVERY SECRET LEAVES A CLUE.</span>
-    </footer>
   </div>
-  <script src="script.js"></script>
 
+  <script src="script.js"></script>
 </body>
 </html>
-
 
