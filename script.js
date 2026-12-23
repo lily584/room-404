@@ -1,715 +1,576 @@
 
-const $ = (id) => document.getElementById(id);
+const cases = [
+  {
+    title: "THE LOCKED ROOM",
+    victim: "Victim: Alexander Blackwood",
+    location: "Blackwood Estate — Room 12",
+    art: "01",
+    story: "Alexander Blackwood was found dead inside his locked study. The windows were closed, the door was locked from the inside, and nobody admits entering the room. Four people were inside the estate that night. One of them is lying.",
+    evidence: [
+      {
+        name: "Broken glass",
+        description: "A glass was broken beside the desk. There is a fingerprint on one piece."
+      },
+      {
+        name: "The missing key",
+        description: "The study key is missing. A duplicate key was recently made."
+      },
+      {
+        name: "The letter",
+        description: "A letter says Alexander planned to change his will the next morning."
+      }
+    ],
+    suspects: [
+      {
+        name: "Eleanor Blackwood",
+        role: "The wife",
+        description: "She says she was in the garden.",
+        questions: [
+          ["Where were you at 10 PM?", "I was in the garden. I needed some air."],
+          ["Did you know about the new will?", "No. Alexander never discussed his plans with me."],
+          ["Why is your fingerprint on the glass?", "I touched it earlier that evening. That proves nothing."]
+        ]
+      },
+      {
+        name: "Daniel Hayes",
+        role: "The personal assistant",
+        description: "He controlled the household schedule.",
+        questions: [
+          ["Did you have access to the study?", "Yes, I had access. I worked for Mr. Blackwood."],
+          ["Did you make a duplicate key?", "No. I never needed another key."],
+          ["Why did you lie about leaving at 9 PM?", "I was afraid you would discover my argument with him."]
+        ]
+      },
+      {
+        name: "Margaret",
+        role: "The housekeeper",
+        description: "She heard an argument before the incident.",
+        questions: [
+          ["What did you hear?", "I heard Alexander arguing with a man."],
+          ["Did you see anyone enter?", "I saw Daniel near the study."],
+          ["Why didn't you report it?", "I was afraid of losing my job."]
+        ]
+      },
+      {
+        name: "Thomas Reed",
+        role: "The business partner",
+        description: "He was about to lose a large amount of money.",
+        questions: [
+          ["Were you arguing with Alexander?", "We disagreed about business. Nothing more."],
+          ["Did you know about his will?", "I heard rumors."],
+          ["Where were you when he died?", "In the dining room."]
+        ]
+      }
+    ],
+    killer: 1,
+    explanation: "Daniel Hayes made a duplicate key and entered the study. He killed Alexander because the new will would expose financial theft. Margaret saw him near the study."
+  },
 
-let player = "Lily";
-let currentScene = 0;
-let evidence = [];
-let notes = [];
-let lastResponse = "";
-let selectedEnding = "unknown";
+  {
+    title: "THE LAST TRAIN",
+    victim: "Victim: Victor Laurent",
+    location: "Midnight Express — Carriage 6",
+    art: "02",
+    story: "Victor Laurent was found dead aboard a train travelling through the countryside. The train never stopped during the journey. Four passengers had reasons to meet him. One passenger's story changes every time you ask a question.",
+    evidence: [
+      {
+        name: "The ticket",
+        description: "A ticket shows someone entered carriage 6 using another passenger's name."
+      },
+      {
+        name: "The stopped watch",
+        description: "Victor's watch stopped at 11:20 PM."
+      },
+      {
+        name: "The torn photograph",
+        description: "A photograph of Victor with an unknown person was torn in half."
+      }
+    ],
+    suspects: [
+      {
+        name: "Sophie Martin",
+        role: "The journalist",
+        description: "She was writing a story about Victor.",
+        questions: [
+          ["Why were you on the train?", "I was travelling to meet an editor."],
+          ["Did Victor contact you?", "He sent me one message, but I ignored it."],
+          ["Why was your ticket in his bag?", "He must have picked it up by mistake."]
+        ]
+      },
+      {
+        name: "Robert Mills",
+        role: "The conductor",
+        description: "He controlled access to the carriages.",
+        questions: [
+          ["Did you see Victor?", "I checked his ticket earlier."],
+          ["Did anyone enter carriage 6?", "Nobody entered after departure."],
+          ["Why is your name on this second ticket?", "That ticket is not mine."]
+        ]
+      },
+      {
+        name: "Adrian Cole",
+        role: "The business rival",
+        description: "Victor had threatened to expose him.",
+        questions: [
+          ["What was your relationship with Victor?", "We were business rivals."],
+          ["Did you meet him tonight?", "No. I never entered carriage 6."],
+          ["Why is your photograph in his pocket?", "He was trying to threaten me."]
+        ]
+      },
+      {
+        name: "Isabella",
+        role: "The mysterious passenger",
+        description: "She was sitting near Victor.",
+        questions: [
+          ["Did you hear anything?", "I heard a loud argument."],
+          ["Who was arguing?", "I couldn't see clearly."],
+          ["Why did you change your seat?", "I wanted to be alone."]
+        ]
+      }
+    ],
+    killer: 2,
+    explanation: "Adrian entered carriage 6 using a second ticket and confronted Victor. He killed him to prevent the release of documents exposing his fraud."
+  },
 
-const scenes = [
   {
-    chapter: "PROLOGUE",
-    title: "THE ARRIVAL",
-    location: "GRAND BELL HOTEL — 11:47 PM",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `Rain hits the windows of your taxi. In front of you stands the Grand Bell Hotel, an enormous building with dark windows and a glowing entrance.\n\nYou are Detective ${player}. Seven days ago, a guest disappeared from Room 404. Nobody has been able to explain what happened.\n\nYour investigation begins tonight.`,
-    choices: [
-      { text: "Enter the hotel.", next: 1 },
-      { text: "Inspect the outside of the building.", next: 2 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE RECEPTIONIST",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=85",
-    speaker: "EMILY PARKER",
-    text: () => `"Good evening, Detective ${player}. Welcome to the Grand Bell Hotel."\n\nEmily Parker smiles, but something about her expression feels strange.\n\nEmily: "We've been expecting you."`,
-    choices: [
-      { text: "Who told you I was coming?", next: 3 },
-      { text: "I want information about Room 404.", next: 4 },
-      { text: "Why are you nervous?", next: 5 },
-      { text: "Inspect the reception desk.", next: 6 }
+    title: "THE SILENT WEDDING",
+    victim: "Victim: Leyla Demir",
+    location: "Demir Family Mansion",
+    art: "03",
+    story: "During a wedding celebration, Leyla Demir disappeared. She was later discovered dead in a locked room. The guests claim the music never stopped. A secret relationship and a hidden family document may explain the murder.",
+    evidence: [
+      {
+        name: "The wedding invitation",
+        description: "A second invitation has a handwritten message on the back."
+      },
+      {
+        name: "The broken necklace",
+        description: "Leyla's necklace was found near the locked room."
+      },
+      {
+        name: "The hidden photograph",
+        description: "A photograph shows Leyla meeting someone secretly."
+      }
     ],
-    custom: true
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE EXTERIOR",
-    location: "HOTEL ENTRANCE",
-    image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You step away from the entrance and examine the building.\n\nThe fourth floor has one illuminated window. A figure seems to move behind the curtain.\n\nYour phone vibrates. An unknown number has sent you a message.`,
-    choices: [
-      { text: "Read the message.", next: 7, evidence: "Anonymous warning message" },
-      { text: "Return to reception.", next: 1 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "AN UNEXPECTED ANSWER",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=85",
-    speaker: "EMILY PARKER",
-    text: () => `Emily looks away.\n\nEmily: "The manager. He told me to prepare for your arrival."\n\nShe pauses.\n\nEmily: "But please don't tell him I said that."`,
-    choices: [
-      { text: "Why shouldn't I tell him?", next: 8 },
-      { text: "Where is the manager?", next: 9 },
-      { text: "I don't trust you.", next: 10 }
+    suspects: [
+      {
+        name: "Emre Kaya",
+        role: "The groom",
+        description: "He had argued with Leyla earlier.",
+        questions: [
+          ["When did you last see Leyla?", "Before the wedding ceremony."],
+          ["What were you arguing about?", "She wanted to cancel the wedding."],
+          ["Why is your photograph in her room?", "We were together earlier that evening."]
+        ]
+      },
+      {
+        name: "Selin Demir",
+        role: "The sister",
+        description: "She knew about Leyla's secret.",
+        questions: [
+          ["Did Leyla tell you anything?", "She said she was frightened."],
+          ["Who was she frightened of?", "She never told me."],
+          ["Why did you hide the photograph?", "I wanted to protect the family."]
+        ]
+      },
+      {
+        name: "Murat",
+        role: "The uncle",
+        description: "He controlled the family inheritance.",
+        questions: [
+          ["Did Leyla want to change the inheritance?", "She mentioned it once."],
+          ["Were you in the mansion all night?", "Yes, I never left."],
+          ["Why did you delete your phone messages?", "They were private family matters."]
+        ]
+      },
+      {
+        name: "Nadia",
+        role: "The wedding planner",
+        description: "She had access to every room.",
+        questions: [
+          ["Did you see Leyla leave?", "I saw her go upstairs."],
+          ["Who followed her?", "I saw Emre behind her."],
+          ["Why did you hide this?", "I was afraid to become involved."]
+        ]
+      }
     ],
-    custom: true
+    killer: 0,
+    explanation: "Emre confronted Leyla after she threatened to cancel the wedding and reveal his secret. Their argument ended in murder. Nadia witnessed him following Leyla."
   },
+
   {
-    chapter: "CHAPTER 01",
-    title: "THE MISSING ROOM",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85",
-    speaker: "EMILY PARKER",
-    text: () => `Emily's smile disappears.\n\nEmily: "Room 404? I'm afraid we don't have a room with that number."\n\nBut behind her, you can see a brass key with 404 engraved on it.`,
-    choices: [
-      { text: "Point at the key.", next: 11, evidence: "Brass key marked 404" },
-      { text: "Ask to see the hotel register.", next: 12 },
-      { text: "Pretend to believe her.", next: 13 }
+    title: "THE MISSING WITNESS",
+    victim: "Victim: Michael Carter",
+    location: "Central Police Archive",
+    art: "04",
+    story: "Michael Carter was a witness in a major criminal investigation. Before he could testify, he disappeared. His apartment was empty, his files were destroyed, and the police archive was accessed using an unknown account. Someone powerful wants the truth buried.",
+    evidence: [
+      {
+        name: "The deleted file",
+        description: "A deleted document contains the initials J.P."
+      },
+      {
+        name: "The security recording",
+        description: "A person wearing a police uniform entered the archive."
+      },
+      {
+        name: "The anonymous message",
+        description: "The message reads: 'The observer is watching.'"
+      }
     ],
-    custom: true
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "A NERVOUS WITNESS",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You notice Emily's hand trembling. She keeps looking at the elevator.\n\nSomething happened here. And she knows more than she is saying.`,
-    choices: [
-      { text: "Ask about the elevator.", next: 9 },
-      { text: "Ask if she knew the missing guest.", next: 14 },
-      { text: "Search the reception.", next: 6 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE RECEPTION DESK",
-    location: "RECEPTION COUNTER",
-    image: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You carefully examine the desk.\n\nUnder a stack of documents, you find a photograph of a woman standing in front of Room 404.\n\nOn the back, somebody has written: "She was never supposed to leave."`,
-    choices: [
-      { text: "Keep the photograph.", next: 15, evidence: "Photograph of the missing guest" },
-      { text: "Show Emily the photograph.", next: 16 },
-      { text: "Put it back and question Emily.", next: 5 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE MESSAGE",
-    location: "HOTEL ENTRANCE",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85",
-    speaker: "UNKNOWN NUMBER",
-    text: () => `"${player}, if you're going to Room 404, don't let them know you're investigating."\n\nAnother message appears:\n\n"Whatever happens, do not trust the manager."`,
-    choices: [
-      { text: "Save the message as evidence.", next: 1, evidence: "Anonymous warning message" },
-      { text: "Call the unknown number.", next: 17 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "A WARNING",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1600&q=85",
-    speaker: "EMILY PARKER",
-    text: () => `Emily lowers her voice.\n\nEmily: "Because people who ask too many questions here... sometimes disappear."\n\nShe suddenly looks behind you.\n\nEmily: "Please. Someone is coming."`,
-    choices: [
-      { text: "Turn around.", next: 18 },
-      { text: "Ask Emily who she is afraid of.", next: 19 }
+    suspects: [
+      {
+        name: "Laura Carter",
+        role: "The sister",
+        description: "She was the last person to speak to Michael.",
+        questions: [
+          ["Did Michael seem afraid?", "Yes, he said someone was following him."],
+          ["Did he name the person?", "He mentioned a police officer."],
+          ["Why did you hide his last message?", "I was trying to protect him."]
+        ]
+      },
+      {
+        name: "Victor Hale",
+        role: "The investigator",
+        description: "He managed the missing witness file.",
+        questions: [
+          ["Who accessed the archive?", "I have no idea."],
+          ["Did you know Michael personally?", "Only through the investigation."],
+          ["Why was your account used?", "Someone may have stolen my password."]
+        ]
+      },
+      {
+        name: "James Porter",
+        role: "The police officer",
+        description: "He was responsible for protecting Michael.",
+        questions: [
+          ["Where were you that night?", "At the station."],
+          ["Why does the recording show your uniform?", "Many officers wear the same uniform."],
+          ["Did you contact Michael?", "I was ordered to move him to another location."]
+        ]
+      },
+      {
+        name: "The Observer",
+        role: "Unknown identity",
+        description: "An anonymous person who knows every detail.",
+        questions: [
+          ["Who are you?", "Someone who has watched every investigation."],
+          ["Why are you following Michael?", "Because he discovered too much."],
+          ["Who gave you the orders?", "You already know the answer."]
+        ]
+      }
     ],
-    custom: true
+    killer: 2,
+    explanation: "James Porter arranged Michael's disappearance under orders from an unknown person. He accessed the archive to erase evidence. The Observer's identity remains hidden."
   },
+
   {
-    chapter: "CHAPTER 01",
-    title: "THE MANAGER",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `Emily points toward a dark corridor.\n\nEmily: "Mr. Hayes is in his office. But I wouldn't go there if I were you."\n\nA door closes somewhere behind the reception.`,
-    choices: [
-      { text: "Find Mr. Hayes.", next: 20 },
-      { text: "Stay with Emily.", next: 5 },
-      { text: "Take the elevator.", next: 21 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "SUSPICION",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?auto=format&fit=crop&w=1600&q=85",
-    speaker: "EMILY PARKER",
-    text: () => `Emily steps back.\n\nEmily: "You shouldn't say things like that, Detective."\n\nShe looks at the key, then quickly hides it in a drawer.`,
-    choices: [
-      { text: "Demand the key.", next: 11 },
-      { text: "Ask what happened seven days ago.", next: 14 },
-      { text: "Walk toward the elevator.", next: 21 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE BRASS KEY",
-    location: "RECEPTION COUNTER",
-    image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You point at the brass key.\n\nEmily freezes.\n\nEmily: "That key... it shouldn't be here."\n\nShe slides it toward you.`,
-    choices: [
-      { text: "Take the key.", next: 21, evidence: "Brass key marked 404" },
-      { text: "Ask who last used it.", next: 14 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE GUEST REGISTER",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You open the old guest register.\n\nThe page for seven days ago has been torn out.\n\nOn the next page, written in fresh ink, is your name:\n\n${player} — ROOM 404 — CHECK-IN: TONIGHT.`,
-    choices: [
-      { text: "Photograph the register.", next: 1, evidence: "Register entry with your name" },
-      { text: "Show Emily.", next: 16 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "PLAYING ALONG",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You pretend to believe Emily. She relaxes slightly.\n\nEmily: "Good. I'll arrange another room for you."\n\nYou have a feeling she is trying to keep you away from the fourth floor.`,
-    choices: [
-      { text: "Ask for the fourth floor anyway.", next: 21 },
-      { text: "Ask about the missing guest.", next: 14 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE MISSING GUEST",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=85",
-    speaker: "EMILY PARKER",
-    text: () => `Emily looks down.\n\nEmily: "Her name was Sarah Williams. She checked in seven days ago."\n\nEmily: "But nobody checked her out."\n\nShe stops speaking.`,
-    choices: [
-      { text: "Ask what Sarah looked like.", next: 15 },
-      { text: "Ask why the police weren't called.", next: 19 },
-      { text: "Go to Room 404.", next: 21 }
+    title: "ROOM 404",
+    victim: "Victim: The truth itself",
+    location: "The Abandoned Detective Headquarters",
+    art: "404",
+    story: "You have solved four cases. But every crime contains the same strange symbol: 404. The evidence leads back to your own detective headquarters. The final file contains photographs of every victim, every suspect, and you. Someone has been controlling the investigations from the beginning.",
+    evidence: [
+      {
+        name: "The original case file",
+        description: "The first investigation was opened before the first murder occurred."
+      },
+      {
+        name: "The secret recording",
+        description: "A voice gives instructions to someone who sounds exactly like you."
+      },
+      {
+        name: "The final photograph",
+        description: "A photograph shows you standing beside the crime scene before police arrived."
+      }
     ],
-    custom: true
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE PHOTOGRAPH",
-    location: "EVIDENCE DISCOVERY",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You place the photograph in your case folder.\n\nThe woman in the picture is Sarah Williams. Behind her, the room number is clearly visible.\n\n404.\n\nYou now have a face to investigate.`,
-    choices: [
-      { text: "Continue investigating.", next: 1 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE PHOTOGRAPH QUESTION",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85",
-    speaker: "EMILY PARKER",
-    text: () => `Emily stares at the photograph.\n\nEmily: "Where did you get that?"\n\nHer voice shakes.\n\nEmily: "You need to leave this hotel. Right now."`,
-    choices: [
-      { text: "Tell her you are not leaving.", next: 19 },
-      { text: "Ask what she knows about Sarah.", next: 14 }
+    suspects: [
+      {
+        name: "The Detective",
+        role: "The investigator",
+        description: "You have been present in every case.",
+        questions: [
+          ["Where were you before the first crime?", "I was assigned to the investigation."],
+          ["Why is your fingerprint on the original file?", "I handled the evidence."],
+          ["Why does the recording sound like you?", "It must have been edited."]
+        ]
+      },
+      {
+        name: "The Police Chief",
+        role: "The department leader",
+        description: "He assigned every case to you.",
+        questions: [
+          ["Why did you choose me?", "You were the best detective available."],
+          ["Did you know about Room 404?", "I heard the name, nothing more."],
+          ["Who created the original files?", "The records department."]
+        ]
+      },
+      {
+        name: "The Archivist",
+        role: "The keeper of old files",
+        description: "He discovered the original case records.",
+        questions: [
+          ["Who changed the case dates?", "Someone with administrator access."],
+          ["Did you meet the detective?", "Several times."],
+          ["What is Room 404?", "A file that was never supposed to exist."]
+        ]
+      },
+      {
+        name: "The Observer",
+        role: "The mysterious figure",
+        description: "The person who has watched every case.",
+        questions: [
+          ["Who is behind the crimes?", "The person asking the questions."],
+          ["Why did you choose these victims?", "They were all connected to the same secret."],
+          ["Where is the final evidence?", "Inside your own case file."]
+        ]
+      }
     ],
-    custom: true
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE CALL",
-    location: "OUTSIDE THE HOTEL",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85",
-    speaker: "UNKNOWN VOICE",
-    text: () => `You call the unknown number.\n\nA distorted voice answers:\n\n"You're making a mistake, ${player}."\n\nThen the voice whispers:\n\n"Look at the fourth-floor window."`,
-    choices: [
-      { text: "Look up.", next: 2, evidence: "Unknown caller recording" },
-      { text: "Ask who is calling.", next: 19 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "SOMEONE IS WATCHING",
-    location: "HOTEL RECEPTION",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You turn around.\n\nA tall man in a dark suit is standing at the end of the corridor.\n\nHe looks directly at you.\n\nMan: "Detective. We need to talk."`,
-    choices: [
-      { text: "Approach the man.", next: 20 },
-      { text: "Ask Emily who he is.", next: 9 },
-      { text: "Head toward the elevator.", next: 21 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE MANAGER'S OFFICE",
-    location: "MANAGER'S OFFICE",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85",
-    speaker: "RICHARD HAYES",
-    text: () => `Richard Hayes closes a folder.\n\nHayes: "Detective ${player}. I was hoping we wouldn't have to meet tonight."\n\nHe looks at your case folder.\n\nHayes: "You are investigating the wrong room."`,
-    choices: [
-      { text: "Why is Room 404 forbidden?", next: 22 },
-      { text: "Where is Sarah Williams?", next: 23 },
-      { text: "I know you are hiding something.", next: 24 }
-    ],
-    custom: true
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE ELEVATOR",
-    location: "FOURTH FLOOR ELEVATOR",
-    image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `The elevator doors open with a metallic sound.\n\nThere are four buttons. The fourth floor is already illuminated.\n\nAs the doors close, the hotel lights flicker.\n\nA woman's voice whispers through the speaker:\n\n"Welcome back, ${player}."`,
-    choices: [
-      { text: "Press the fourth-floor button.", next: 25, evidence: "Elevator recording" },
-      { text: "Try to stop the elevator.", next: 26 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE FORBIDDEN ROOM",
-    location: "MANAGER'S OFFICE",
-    image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=85",
-    speaker: "RICHARD HAYES",
-    text: () => `Hayes: "Because the fourth floor has been closed for years."\n\nHe leans forward.\n\nHayes: "And I strongly suggest you stay away from it."`,
-    choices: [
-      { text: "Challenge him.", next: 24 },
-      { text: "Leave and take the elevator.", next: 21 }
-    ],
-    custom: true
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "SARAH'S DISAPPEARANCE",
-    location: "MANAGER'S OFFICE",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85",
-    speaker: "RICHARD HAYES",
-    text: () => `Hayes looks out of the window.\n\nHayes: "Sarah Williams was a guest. That's all you need to know."\n\nHe refuses to answer anything else.`,
-    choices: [
-      { text: "Ask about the last night Sarah was seen.", next: 24 },
-      { text: "Leave the office.", next: 21 }
-    ],
-    custom: true
-  },
-  {
-    chapter: "CHAPTER 01",
-    title: "THE ACCUSATION",
-    location: "MANAGER'S OFFICE",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85",
-    speaker: "RICHARD HAYES",
-    text: () => `Hayes stands up.\n\nHayes: "Be careful, Detective. Accusing people without proof can be dangerous."\n\nA phone rings inside his desk. He immediately silences it.\n\nYou notice a label on the phone: ROOM 404.`,
-    choices: [
-      { text: "Inspect the phone.", next: 27, evidence: "Phone labeled ROOM 404" },
-      { text: "Leave for the fourth floor.", next: 21 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE FOURTH FLOOR",
-    location: "FOURTH FLOOR CORRIDOR",
-    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `The elevator opens.\n\nA long corridor stretches in front of you. The lights flicker. Every door is closed.\n\nAt the end of the corridor, one door stands slightly open.\n\nA brass number shines under the light.\n\n404.`,
-    choices: [
-      { text: "Approach Room 404.", next: 28 },
-      { text: "Inspect the corridor.", next: 29 },
-      { text: "Look for a security camera.", next: 30 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE ELEVATOR TRAP",
-    location: "ELEVATOR",
-    image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You press the emergency button. Nothing happens.\n\nThe elevator stops between floors.\n\nThen the speaker crackles.\n\nA voice says: "You should have listened to Emily."`,
-    choices: [
-      { text: "Call for help.", next: 28 },
-      { text: "Force the doors open.", next: 28 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE ROOM",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You stand in front of Room 404.\n\nThe door is unlocked.\n\nInside, the room looks untouched. A lamp is on. A suitcase lies open on the bed.\n\nOn the mirror, someone has written your name in red ink:\n\n${player}.\n\nYour phone begins to ring.`,
-    choices: [
-      { text: "Enter the room.", next: 31, evidence: "Photograph of writing on mirror" },
-      { text: "Answer the telephone.", next: 32 },
-      { text: "Examine the suitcase.", next: 33 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE CORRIDOR",
-    location: "FOURTH FLOOR",
-    image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You examine the corridor. There are scratches around one door handle.\n\nA small piece of paper lies on the floor.\n\nIt says: "Don't open the door twice."`,
-    choices: [
-      { text: "Keep the note.", next: 25, evidence: "Warning note from the corridor" },
-      { text: "Go to Room 404.", next: 28 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE SECURITY CAMERA",
-    location: "FOURTH FLOOR",
-    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You discover a small security camera above the corridor.\n\nIts red light is blinking.\n\nSomeone is watching you right now.`,
-    choices: [
-      { text: "Cover the camera.", next: 28 },
-      { text: "Look directly into it.", next: 34, evidence: "Active camera on fourth floor" }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "INSIDE ROOM 404",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `The door closes behind you.\n\nThe room smells of old perfume. On the bedside table is a photograph of Sarah.\n\nBeside it is a second photograph.\n\nIt shows you standing outside the hotel entrance tonight.`,
-    choices: [
-      { text: "Take both photographs.", next: 35, evidence: "Photographs of Sarah and the detective" },
-      { text: "Search the bedside table.", next: 36 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE MIDNIGHT CALL",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1512427691650-1f7b7b0d3c0d?auto=format&fit=crop&w=1600&q=85",
-    speaker: "UNKNOWN VOICE",
-    text: () => `You answer.\n\nA voice that sounds exactly like yours whispers:\n\n"${player}, listen carefully. You have been here before."\n\nThe line goes dead.`,
-    choices: [
-      { text: "Call the number back.", next: 37 },
-      { text: "Search for the telephone line.", next: 36 },
-      { text: "Leave the room.", next: 38 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE SUITCASE",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `Inside the suitcase, you discover an old newspaper, a hotel photograph, and a letter.\n\nThe letter is addressed to Sarah.\n\nIt contains only one sentence:\n\n"Tomorrow, everything starts again."`,
-    choices: [
-      { text: "Keep the letter.", next: 35, evidence: "Letter addressed to Sarah" },
-      { text: "Read the newspaper.", next: 36 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE CAMERA IS WATCHING",
-    location: "FOURTH FLOOR",
-    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1600&q=85",
-    speaker: "UNKNOWN VOICE",
-    text: () => `A speaker crackles above you.\n\n"Detective ${player}. We can see you."\n\nA door slams somewhere behind you.`,
-    choices: [
-      { text: "Run to Room 404.", next: 28 },
-      { text: "Find the security room.", next: 39 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE PHOTOGRAPH COLLECTION",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You find a collection of photographs.\n\nSarah is in every picture. But in the last photograph, she is standing beside someone whose face has been scratched out.`,
-    choices: [
-      { text: "Keep the photographs.", next: 40, evidence: "Collection of Sarah's photographs" },
-      { text: "Look for another clue.", next: 36 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "THE BEDROOM DRAWER",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `Inside the drawer, you find a small key and a handwritten note.\n\nThe note says: "The truth is stored below the hotel."\n\nThere is only one place left to investigate.`,
-    choices: [
-      { text: "Take the key.", next: 41, evidence: "Small basement key" },
-      { text: "Go to the basement.", next: 42 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 02",
-    title: "LEAVING THE ROOM",
-    location: "FOURTH FLOOR CORRIDOR",
-    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You step into the corridor.\n\nThe door closes. You hear three knocks from inside.\n\nThen a whisper:\n\n"Don't leave me here."`,
-    choices: [
-      { text: "Open the door again.", next: 31 },
-      { text: "Go to the security room.", next: 39 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 03",
-    title: "THE SECURITY ROOM",
-    location: "SECURITY ROOM",
-    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You enter the security room. Several monitors show different hotel corridors.\n\nOne screen displays Room 404.\n\nThe footage shows a person entering the room seven days ago.\n\nBut the person is wearing your clothes.`,
-    choices: [
-      { text: "Save the footage.", next: 43, evidence: "CCTV footage showing the detective" },
-      { text: "Look for the security guard.", next: 44 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 03",
-    title: "THE HIDDEN RECORD",
-    location: "BASEMENT ARCHIVE",
-    image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You discover an old archive beneath the hotel.\n\nA file is marked with your name.\n\nInside is a photograph of Room 404 from many years ago.\n\nOn the back: "The first visitor."`,
-    choices: [
-      { text: "Take the file.", next: 45, evidence: "Old file with your name" },
-      { text: "Search the archive.", next: 46 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 03",
-    title: "THE FINAL RECORDING",
-    location: "BASEMENT ARCHIVE",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85",
-    speaker: "UNKNOWN VOICE",
-    text: () => `A recording begins playing.\n\n"Detective ${player}, if you are hearing this, you found the truth."\n\nThe recording stops.\n\nA door opens behind you.`,
-    choices: [
-      { text: "Turn around.", next: 47 },
-      { text: "Run toward the exit.", next: 48 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 03",
-    title: "THE LAST NIGHT",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You return to Room 404. The door is open.\n\nInside, the telephone is ringing.\n\nThe clock reads 11:59 PM.\n\nThe voice on the other side says:\n\n"Now you understand, ${player}. This was never a missing-person case."`,
-    choices: [
-      { text: "Answer the final call.", next: 49 },
-      { text: "Destroy the telephone.", next: 50 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 04",
-    title: "THE TRUTH",
-    location: "ROOM 404",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `You have discovered the hidden connection between Sarah, the hotel, and your own arrival.\n\nBut one question remains: will you reveal the truth, or keep the hotel's secret?`,
-    choices: [
-      { text: "Reveal everything.", next: 51 },
-      { text: "Keep the secret.", next: 52 },
-      { text: "Investigate one last time.", next: 53 }
-    ]
-  },
-  {
-    chapter: "CHAPTER 04",
-    title: "THE ENDING",
-    location: "GRAND BELL HOTEL",
-    image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=85",
-    speaker: "NARRATOR",
-    text: () => `The hotel doors open. Dawn is beginning to break.\n\nYour case is no longer just about Sarah Williams.\n\nIt is about the strange connection between you and Room 404.`,
-    choices: [
-      { text: "Finish the investigation.", end: "truth" }
-    ]
+    killer: 0,
+    explanation: "The detective orchestrated the crimes and manipulated the investigations. Every case was designed to hide the detective's involvement. The detective was never just solving the murders — the detective was behind them."
   }
 ];
 
+let currentCase = 0;
+let score = 0;
+let detectiveName = "Detective";
+let collected = [];
+let questioned = [];
+let selectedSuspect = null;
+let solved = false;
+
+const $ = id => document.getElementById(id);
+
 function showScreen(id) {
-  ["startScreen", "storyScreen", "caseScreen", "endScreen"].forEach(screen => {
-    $(screen).classList.add("hidden");
-  });
-  $(id).classList.remove("hidden");
+  document.querySelectorAll(".screen").forEach(s => s.hidden = true);
+  $(id).hidden = false;
 }
 
-function startGame() {
-  const enteredName = $("playerName").value.trim();
-  player = enteredName || "Lily";
-
-  $("caseName").textContent = player;
-  currentScene = 0;
-  evidence = [];
-  notes = [];
-  showScreen("storyScreen");
-  renderScene();
-}
-
-function renderScene() {
-  const scene = scenes[currentScene];
-
-  if (!scene) {
-    showEnding();
-    return;
-  }
-
-  $("chapterLabel").textContent = scene.chapter;
-  $("sceneChapter").textContent = scene.chapter;
-  $("sceneTitle").textContent = scene.title;
-  $("sceneLocation").textContent = scene.location;
-  $("sceneImage").src = scene.image;
-  $("sceneImage").alt = scene.location;
-  $("speaker").textContent = scene.speaker;
-  $("storyText").textContent = scene.text();
-  $("sceneCounter").textContent =
-    String(currentScene + 1).padStart(2, "0") + " / " +
-    String(scenes.length).padStart(2, "0");
-
-  $("choices").innerHTML = "";
-  $("feedback").classList.add("hidden");
-  $("customDialogue").classList.toggle("hidden", !scene.custom);
-  $("playerResponse").value = "";
-  $("continueButton").classList.add("hidden");
-
-  scene.choices.forEach((choice, index) => {
-    const button = document.createElement("button");
-    button.className = "choice-button";
-    button.innerHTML =
-      `<span class="choice-number">0${index + 1}</span>` +
-      escapeHTML(choice.text);
-
-    button.addEventListener("click", () => chooseOption(choice));
-    $("choices").appendChild(button);
-  });
-
-  updateEvidence();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function chooseOption(choice) {
-  if (choice.evidence && !evidence.includes(choice.evidence)) {
-    evidence.push(choice.evidence);
-    updateEvidence();
-  }
-
-  if (choice.end) {
-    showEnding(choice.end);
-    return;
-  }
-
-  currentScene = choice.next;
-  renderScene();
-}
-
-function sendCustomResponse() {
-  const response = $("playerResponse").value.trim();
-
-  if (!response) {
-    $("feedback").textContent = "Please write something before sending your response.";
-    $("feedback").classList.remove("hidden");
-    return;
-  }
-
-  lastResponse = response;
-  const lower = response.toLowerCase();
-
-  let reaction = "";
-
-  if (/(help|please|sorry|safe|afraid)/.test(lower)) {
-    reaction = `Emily looks at you carefully.\n\nEmily: "I... I don't know if I can trust you, Detective. But perhaps I can tell you something."`;
-    notes.push("You tried to calm Emily.");
-  } else if (/(lie|lying|secret|truth|hiding)/.test(lower)) {
-    reaction = `Emily's expression changes.\n\nEmily: "You have no idea what you're dealing with. Some secrets are better left buried."`;
-    notes.push("You challenged Emily about her secrets.");
-  } else if (/(room 404|404|sarah|missing)/.test(lower)) {
-    reaction = `Emily takes a deep breath.\n\nEmily: "Sarah... she was not the first person to disappear from that room."`;
-    notes.push("You questioned Emily about Room 404 and Sarah.");
-  } else if (/(police|manager|hayes|evidence|camera)/.test(lower)) {
-    reaction = `Emily glances toward the manager's office.\n\nEmily: "Keep your voice down. Mr. Hayes has cameras everywhere."`;
-    notes.push("You mentioned the investigation to Emily.");
-  } else {
-    reaction = `Emily listens carefully.\n\nEmily: "I understand, Detective. But you should be careful about what you ask here."\n\nShe looks toward the elevator.`;
-    notes.push("Your response made Emily cautious.");
-  }
-
-  $("speaker").textContent = player.toUpperCase();
-  $("storyText").textContent = `You: "${response}"\n\n${reaction}`;
-  $("feedback").textContent = "Your response has changed the conversation. Choose what to do next.";
-  $("feedback").classList.remove("hidden");
-  $("customDialogue").classList.add("hidden");
-  updateEvidence();
-}
-
-function updateEvidence() {
-  $("evidenceCount").textContent = "EVIDENCE: " + evidence.length;
-
-  if (evidence.length === 0) {
-    $("evidenceList").textContent = "No evidence collected yet.";
-  } else {
-    $("evidenceList").innerHTML = evidence.map(item =>
-      `<div class="evidence-item">▸ ${escapeHTML(item)}</div>`
-    ).join("");
-  }
-
-  $("caseNotes").textContent = notes.length
-    ? notes.join(" | ")
-    : "The investigation has just begun.";
-}
-
-function showEnding(type) {
-  showScreen("endScreen");
-
-  if (type === "truth") {
-    $("endingTitle").textContent = "THE TRUTH IS OUT";
-    $("endingText").textContent =
-      `Detective ${player}, you have completed your first investigation. ` +
-      `You collected ${evidence.length} pieces of evidence. ` +
-      "But the final case file contains one last message: ROOM 405 IS WAITING.";
-  } else {
-    $("endingTitle").textContent = "INVESTIGATION COMPLETE";
-    $("endingText").textContent =
-      `Detective ${player}, the hotel has revealed part of its secret. ` +
-      "But not everything is what it seems.";
-  }
-}
-
-function openCase() {
-  $("caseName").textContent = player;
-  updateEvidence();
-  showScreen("caseScreen");
-}
-
-function continueGame() {
-  currentScene = Math.min(currentScene + 1, scenes.length - 1);
-  renderScene();
-}
-
-$("startButton").addEventListener("click", startGame);
-$("sendResponse").addEventListener("click", sendCustomResponse);
-$("caseButton").addEventListener("click", openCase);
-$("closeCase").addEventListener("click", () => showScreen("storyScreen"));
-$("restartButton").addEventListener("click", () => {
-  showScreen("startScreen");
+$("startBtn").addEventListener("click", () => {
+  detectiveName = $("detectiveName").value.trim() || "Detective";
+  currentCase = 0;
+  score = 0;
+  showScreen("investigation");
+  renderCase();
 });
-$("continueButton").addEventListener("click", continueGame);
+
+function renderCase() {
+  const c = cases[currentCase];
+
+  collected = [];
+  questioned = [];
+  selectedSuspect = null;
+  solved = false;
+
+  $("caseNumber").textContent =
+    `CASE ${currentCase + 1} / ${cases.length}`;
+  $("score").textContent = `SCORE: ${score}`;
+  $("sceneArt").textContent = c.art;
+  $("sceneLocation").textContent = c.location;
+  $("caseTitle").textContent = c.title;
+  $("victim").textContent = c.victim;
+  $("story").textContent = c.story;
+
+  $("evidenceChoices").innerHTML = "";
+  $("suspects").innerHTML = "";
+  $("interrogation").innerHTML =
+    '<p class="hint">Select a suspect to begin questioning.</p>';
+  $("evidenceCollected").textContent = "No evidence collected.";
+  $("accusationChoices").innerHTML = "";
+  $("decisionHint").textContent =
+    "Collect all three clues and question every suspect before making your accusation.";
+  $("result").textContent = "";
+  $("nextBtn").hidden = true;
+
+  c.evidence.forEach((item, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = `Examine: ${item.name}`;
+
+    btn.addEventListener("click", () => {
+      if (collected.includes(index)) return;
+
+      collected.push(index);
+      score += 10;
+      btn.disabled = true;
+      btn.textContent = `✓ ${item.name}`;
+      renderCollectedEvidence();
+      updateProgress();
+    });
+
+    $("evidenceChoices").appendChild(btn);
+  });
+
+  c.suspects.forEach((suspect, index) => {
+    const card = document.createElement("button");
+    card.className = "suspect-card";
+    card.innerHTML = `
+      <strong>${suspect.name}</strong>
+      <p>${suspect.role}</p>
+      <p>${suspect.description}</p>
+    `;
+
+    card.addEventListener("click", () => {
+      selectedSuspect = index;
+      document.querySelectorAll(".suspect-card").forEach((el, i) => {
+        el.classList.toggle("selected", i === index);
+      });
+      renderInterrogation(index);
+    });
+
+    $("suspects").appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function renderCollectedEvidence() {
+  const box = $("evidenceCollected");
+  box.innerHTML = "";
+
+  collected.forEach(index => {
+    const item = cases[currentCase].evidence[index];
+    const div = document.createElement("div");
+    div.className = "evidence-item";
+    div.textContent = `🔎 ${item.name}: ${item.description}`;
+    box.appendChild(div);
+  });
+}
+
+function renderInterrogation(index) {
+  const suspect = cases[currentCase].suspects[index];
+  const box = $("interrogation");
+
+  box.innerHTML = `
+    <h4>INTERROGATING: ${suspect.name}</h4>
+    <p class="hint">Choose a question. Listen carefully to the answer.</p>
+  `;
+
+  suspect.questions.forEach((pair, qIndex) => {
+    const btn = document.createElement("button");
+    const alreadyAsked = questioned.includes(`${index}-${qIndex}`);
+
+    btn.textContent = alreadyAsked
+      ? `✓ ${pair[0]}`
+      : `Ask: ${pair[0]}`;
+
+    btn.disabled = alreadyAsked;
+
+    btn.addEventListener("click", () => {
+      const key = `${index}-${qIndex}`;
+      if (questioned.includes(key)) return;
+
+      questioned.push(key);
+      score += 5;
+
+      const answer = document.createElement("div");
+      answer.className = "answer";
+      answer.innerHTML =
+        `<strong>${suspect.name}:</strong><br>${pair[1]}`;
+
+      box.appendChild(answer);
+      btn.disabled = true;
+      btn.textContent = `✓ ${pair[0]}`;
+
+      updateProgress();
+    });
+
+    box.appendChild(btn);
+  });
+}
+
+function updateProgress() {
+  const totalQuestions = cases[currentCase].suspects.length * 3;
+
+  const ready =
+    collected.length === 3 &&
+    questioned.length === totalQuestions;
+
+  $("decisionHint").textContent = ready
+    ? "You have collected the evidence and questioned everyone. Choose the person you believe committed the crime."
+    : `Evidence: ${collected.length}/3 · Questions asked: ${questioned.length}/${totalQuestions}`;
+
+  if (ready) renderAccusations();
+}
+
+function renderAccusations() {
+  const box = $("accusationChoices");
+  box.innerHTML = "";
+
+  cases[currentCase].suspects.forEach((suspect, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = `Accuse ${suspect.name}`;
+
+    btn.addEventListener("click", () => accuse(index));
+
+    box.appendChild(btn);
+  });
+}
+
+function accuse(index) {
+  if (solved) return;
+
+  solved = true;
+  const c = cases[currentCase];
+
+  if (index === c.killer) {
+    score += 50;
+    $("result").textContent =
+      `CORRECT, ${detectiveName}! You identified the culprit. ${c.explanation}`;
+  } else {
+    $("result").textContent =
+      `WRONG ACCUSATION. The real culprit was ${c.suspects[c.killer].name}. ${c.explanation}`;
+  }
+
+  $("score").textContent = `SCORE: ${score}`;
+  $("accusationChoices").innerHTML = "";
+  $("nextBtn").hidden = false;
+
+  $("nextBtn").textContent =
+    currentCase === cases.length - 1
+      ? "REVEAL THE FINAL TRUTH"
+      : "UNLOCK NEXT CASE →";
+}
+
+$("nextBtn").addEventListener("click", () => {
+  if (!solved) return;
+
+  currentCase++;
+
+  if (currentCase < cases.length) {
+    renderCase();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    showEnding();
+  }
+});
+
+function showEnding() {
+  showScreen("ending");
+
+  $("endingTitle").textContent = "THE DETECTIVE WAS THE KILLER";
+
+  $("endingStory").textContent =
+    `Detective ${detectiveName}, you have completed all five investigations.
+
+But the final evidence reveals the truth.
+
+You were connected to every crime. You controlled the evidence, manipulated the suspects, and directed the investigations away from yourself.
+
+You were never simply chasing a murderer.
+
+You were hiding from the truth.
+
+ROOM 404 was not a place.
+
+It was the secret inside your own mind.
+
+THE END... OR IS IT?`;
+
+  $("finalScore").textContent = `FINAL SCORE: ${score}`;
+}
+
+$("restartBtn").addEventListener("click", () => {
+  currentCase = 0;
+  score = 0;
+  showScreen("intro");
+});
